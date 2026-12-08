@@ -1,0 +1,388 @@
+{
+  "metadata": {
+    "title": "First-article 15–40 kW concept specification draft — spec v0.1",
+    "generated": "2026-12-08",
+    "timezone": "Asia/Hong_Kong",
+    "status": "conceptual_estimation",
+    "disclaimer": "Paper calculation; not CAD, not CFD, not tested. Usable as a pre-CAD requirements draft, not a machining release. FTO section is not legal advice.",
+    "authorized_by": "pt383u (Ching: 跟你)",
+    "prior": [
+      "blockers_resolution_v03",
+      "bom_mass_estimate",
+      "power_check",
+      "iteration_v02",
+      "fto_sketch",
+      "sfc_emissions_model",
+      "riemann_surface_geometry_notes",
+      "kinematics_nc"
+    ],
+    "actions_not_taken": [
+      "no GitHub repo",
+      "no X post",
+      "no Notion edit"
+    ]
+  },
+  "mission": {
+    "default_application": "Series-hybrid generator (range extender) for UAV / light power",
+    "assumption": true,
+    "basis": "bom_mass_estimate.json basis 'UAV / hybrid genset first article'; iteration_v02 '15–40 kW UAV／混合發電'",
+    "why": "Constant-speed operation maximises rotary smoothness; avoids automotive transient drivability",
+    "fuel": "Gasoline SI",
+    "mass_excludes": [
+      "generator",
+      "rectifier",
+      "battery",
+      "fuel tank",
+      "exhaust silencer"
+    ]
+  },
+  "design_point": {
+    "rated_power_kW": 25,
+    "rated_speed_rpm_eccentric_shaft": 6000,
+    "short_peak_power_kW": 30,
+    "short_peak_speed_rpm": 6500,
+    "displacement_geometric_L": 0.3,
+    "displacement_geometric_cc_from_dims": 300.9,
+    "displacement_equivalent_L": 0.6,
+    "BMEP_rated_MPa_geometric": 0.83,
+    "BMEP_peak_MPa_geometric": 0.92,
+    "torque_rated_Nm": 39.8,
+    "aspiration": "naturally aspirated",
+    "compression_ratio": [
+      9,
+      10
+    ],
+    "firings_per_shaft_rev_per_rotor": 1,
+    "nc_geometric": 1,
+    "nc_equivalent": 2,
+    "formula": "P[kW] = BMEP[MPa] * Vd_geom[L] * rpm / 60",
+    "benchmarks": {
+      "XTS210_BMEP_MPa_back_calc": 0.85,
+      "XTS210_note": "19.3 kW @6500 rpm, 0.210 L",
+      "RENESIS_peak_BMEP_MPa": 0.99
+    }
+  },
+  "power_map_0p30L_kW": {
+    "bmep_MPa_columns": [
+      0.65,
+      0.75,
+      0.83,
+      0.9,
+      0.95,
+      1.0
+    ],
+    "rows": [
+      {
+        "rpm": 5000,
+        "kW": [
+          16.2,
+          18.8,
+          20.7,
+          22.5,
+          23.7,
+          25.0
+        ]
+      },
+      {
+        "rpm": 6000,
+        "kW": [
+          19.5,
+          22.5,
+          24.9,
+          27.0,
+          28.5,
+          30.0
+        ]
+      },
+      {
+        "rpm": 6500,
+        "kW": [
+          21.1,
+          24.4,
+          27.0,
+          29.3,
+          30.9,
+          32.5
+        ]
+      },
+      {
+        "rpm": 7000,
+        "kW": [
+          22.8,
+          26.2,
+          29.0,
+          31.5,
+          33.2,
+          35.0
+        ]
+      },
+      {
+        "rpm": 7500,
+        "kW": [
+          24.4,
+          28.1,
+          31.1,
+          33.8,
+          35.6,
+          37.5
+        ]
+      }
+    ],
+    "note": "40 kW needs larger displacement (~0.48 L); do not push NA rotary BMEP above ~1.0 MPa"
+  },
+  "geometry": {
+    "K_t_R_over_e": 7,
+    "scaling_basis": "13B reference proportions (e 15, R 105, b 80 mm), r^3 scale; Vs = 3*sqrt(3)*e*R*b",
+    "design_point": {
+      "e_mm": 11.6,
+      "R_mm": 80.9,
+      "b_mm": 61.7,
+      "linear_scale": 0.771,
+      "apex_arc_per_shaft_rev_mm": 162.0,
+      "apex_mean_sliding_speed_m_s_at_6000": 16.2
+    },
+    "reference_13B": {
+      "apex_arc_per_shaft_rev_mm": 210.1,
+      "apex_mean_sliding_speed_m_s_at_8500": 29.8
+    },
+    "source": "riemann_seal_geometry.json (true arc length via first fundamental form)"
+  },
+  "family": [
+    {
+      "power_kW": 15,
+      "Vd_geom_L": 0.18,
+      "e_mm": 9.8,
+      "R_mm": 68.3,
+      "b_mm": 52.0,
+      "apex_arc_mm": 136.6,
+      "bom_mass_kg": 18.4
+    },
+    {
+      "power_kW": 25,
+      "Vd_geom_L": 0.3,
+      "e_mm": 11.6,
+      "R_mm": 80.9,
+      "b_mm": 61.7,
+      "apex_arc_mm": 162.0,
+      "bom_mass_kg": 25.7,
+      "bom_mass_note": "linear interpolation of 15/40 kW BOM"
+    },
+    {
+      "power_kW": 40,
+      "Vd_geom_L": 0.48,
+      "e_mm": 13.5,
+      "R_mm": 94.7,
+      "b_mm": 72.1,
+      "apex_arc_mm": 189.5,
+      "bom_mass_kg": 36.7
+    }
+  ],
+  "family_basis": "same BMEP 0.83 MPa, 6000 rpm; build one 0.30 L core first; 15 kW verified by derating same core",
+  "bsfc": {
+    "stretch_g_per_kWh": 300,
+    "target_rated_g_per_kWh": 350,
+    "acceptable_first_article_g_per_kWh": 420,
+    "eta_brake_pct": {
+      "300": 27.6,
+      "350": 23.6,
+      "420": 19.7
+    },
+    "fuel_flow_kg_per_h_at_25kW": {
+      "300": 7.0,
+      "350": 8.75,
+      "420": 10.5
+    },
+    "LHV_gasoline_kJ_per_kg": 43500,
+    "reference_RENESIS_best": 257.4,
+    "reference_XTS210_mature_target": "<350",
+    "source": "sfc_emissions_model.json (literature order-of-magnitude, ±15%)",
+    "emissions": "qualitative only; measure HC and oil consumption on rig"
+  },
+  "mass": {
+    "design_point_25kW_kg_range": [
+      24,
+      28
+    ],
+    "design_point_25kW_kg_mid": 25.7,
+    "kg_per_kW_at_25": 1.03,
+    "anchors": {
+      "15kW_bom_kg": 18.4,
+      "40kW_bom_kg": 36.7,
+      "XTS210_kg_per_kW": 1.1,
+      "RENESIS_kg_per_kW": 0.61
+    },
+    "rejected": "45–55 kg at 360–420 kW (v0.3)",
+    "calibration_needed": "CAD volume x density"
+  },
+  "architecture": {
+    "A_primary": {
+      "name": "Classic 2D Wankel layout + oil-cooled rotor (design-around)",
+      "geometry": "fixed trochoid housing, triangular planetary rotor, eccentric output shaft",
+      "combustion_chamber": "rotor-face recess (moves with rotor)",
+      "seals": "moving apex seals on rotor corners (carbon/ceramic candidates) + side seals",
+      "cooling": "rotor internal oil-jet circulation (Mazda path); housing liquid jacket + optional TBC",
+      "cycle": "Otto 4-stroke SI",
+      "pros": [
+        "highest TRL",
+        "parts/process precedent",
+        "freer FTO",
+        "nc unambiguous"
+      ],
+      "cons": [
+        "moving apex wear/leak",
+        "long thin chamber high A/V"
+      ]
+    },
+    "B_alternate": {
+      "name": "Design-around / licence of LiquidPiston X principles",
+      "geometry": "trochoid on rotor, apex seals fixed in housing, stationary combustion chamber",
+      "pros": [
+        "short stationary seal path",
+        "compact fixed chamber"
+      ],
+      "cons": [
+        "active LP patents: US10221690, US11149547, US12742390, HEHC family"
+      ],
+      "switch_trigger": "A rig shows apex leak/wear keeping BSFC > 420, or licence obtained"
+    },
+    "why_A_beats_spherical": "L2 25 vs 17; extruded trochoid housing K=0 has straight generatrices so apex can be a straight strip; sphere K>0 forces doubly-curved seals (straight-strip sagitta 1.66 mm at 40 mm arc); 2D Wankel firings/rev is established, spherical nc unlocked",
+    "research_track": "Spherical / surface-geometry tools only for seal-arc, curvature and volume comparisons; no first-article resources"
+  },
+  "constraints": {
+    "seals": [
+      "moving apex for A; carbon/ceramic candidates (medium FTO risk, claim chart needed)",
+      "metrics: true sliding arc per cycle, apex contact load, blow-by, oil consumption",
+      "waist check: K_t=7 waist concave (kappa -0.0083/mm, ~8% of perimeter) — check apex crown vs housing curvature; waist flat at K_t=9",
+      "do not copy LP pressure-loaded multi-surface face seal assemblies"
+    ],
+    "cooling": [
+      "rotor: internal oil-jet circulation (heavier than SPARCS, avoids US8424504)",
+      "housing: liquid jacket, reinforced at hot arc, optional TBC",
+      "forbidden: charge-air cooling of rotor",
+      "do not copy: SPARCS closed blow-by through rotor + HX + shaft fan"
+    ],
+    "combustion": [
+      "gasoline SI, single plug initially, provision for second plug",
+      "compact rotor recess within kinematic limits",
+      "heavy-fuel/CI path deferred (sfc CI scenario ~239 g/kWh)"
+    ]
+  },
+  "fto": {
+    "disclaimer": "Not legal advice; counsel clearance required before launch/funding",
+    "table": [
+      {
+        "feature": "Classic Wankel base geometry",
+        "can_do": true,
+        "do_not_copy": false,
+        "basis": "mid-20th-century prior art"
+      },
+      {
+        "feature": "Okabe spherical geometry",
+        "can_do": true,
+        "do_not_copy": false,
+        "basis": "US4877379 expired; prior art, not novel to re-patent"
+      },
+      {
+        "feature": "Fixed apex / inverted X rotor",
+        "can_do": false,
+        "do_not_copy": true,
+        "basis": "active LP patents; principle only"
+      },
+      {
+        "feature": "Intake/exhaust through rotor shaft",
+        "can_do": false,
+        "do_not_copy": true,
+        "basis": "US10221690 (~2037)"
+      },
+      {
+        "feature": "Pressure-loaded face seal assembly",
+        "can_do": false,
+        "do_not_copy": true,
+        "basis": "US11149547 (~2037)"
+      },
+      {
+        "feature": "HEHC cycle / chamber recess",
+        "can_do": false,
+        "do_not_copy": true,
+        "basis": "US8365698 family"
+      },
+      {
+        "feature": "SPARCS closed blow-by rotor cooling",
+        "can_do": false,
+        "do_not_copy": true,
+        "basis": "US8424504 (~2029), AIE exclusive-licence narrative; use oil-cooled rotor"
+      },
+      {
+        "feature": "Ceramic tip / SiC side plates",
+        "can_do": true,
+        "do_not_copy": false,
+        "basis": "multiple assignees; claim chart needed (medium)"
+      },
+      {
+        "feature": "TBC housing coating",
+        "can_do": true,
+        "do_not_copy": false,
+        "basis": "broad turbine/engine prior art"
+      }
+    ]
+  },
+  "milestones": [
+    {
+      "id": "M0",
+      "name": "Paper spec",
+      "exit": "this draft; design point 25 kW, 0.30 L, architecture A locked"
+    },
+    {
+      "id": "M1",
+      "name": "Kinematics / seal arc",
+      "exit": "CAD motion study: apex path, true arc per cycle, waist curvature contact, port timing, CR, V(theta) check"
+    },
+    {
+      "id": "M2",
+      "name": "Cold seal / motoring rig",
+      "exit": "motored single rotor: blow-by, friction torque (FMEP), oil consumption"
+    },
+    {
+      "id": "M3",
+      "name": "Fired single-rotor rig",
+      "exit": "power, BSFC, EGT, rotor temp; BSFC <= 420"
+    },
+    {
+      "id": "M4",
+      "name": "15 kW demo",
+      "exit": "same 0.30 L core derated; endurance stability, cooling balance"
+    },
+    {
+      "id": "M5",
+      "name": "25 kW rated dyno map",
+      "exit": "25 kW rated, BSFC <= 350, mass within BOM ±15%"
+    },
+    {
+      "id": "M6",
+      "name": "Decision A->B / 40 kW scale",
+      "exit": "based on M3–M5 data"
+    }
+  ],
+  "out_of_scope": [
+    "public GitHub (no private repo either; Ching decides)",
+    "360+ kW claims (rejected)",
+    "spherical first article (research track only)",
+    "generator/electrical design, numeric emissions certification, counsel-grade FTO"
+  ],
+  "open_questions_for_ching": [
+    "Default application = series-hybrid generator (UAV/light)?",
+    "Design point 25 kW (not 20 kW)?",
+    "A (classic Wankel + oil-cooled rotor) primary, B (X design-around) alternate?"
+  ],
+  "pages": {
+    "spec_v01": {
+      "title": "首機 15–40 kW 規格草案",
+      "canvas_id": "514b078f-84f9-42ae-8389-fa5e41739e24",
+      "url": "https://cursor.com/canvas/store-3bed452e-50f3-4042-8c5c-418575221244/514b078f-84f9-42ae-8389-fa5e41739e24"
+    },
+    "v03_linked": {
+      "canvas_id": "596737cb-94d2-414a-9b08-d32a161f1688",
+      "url": "https://cursor.com/canvas/store-3bed452e-50f3-4042-8c5c-418575221244/596737cb-94d2-414a-9b08-d32a161f1688"
+    }
+  }
+}

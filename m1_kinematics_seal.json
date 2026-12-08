@@ -1,0 +1,211 @@
+{
+  "metadata": {
+    "title": "M1 kinematics / seal arc length — parametric model",
+    "generated": "2026-12-08",
+    "timezone": "Asia/Hong_Kong",
+    "authorized_by": "pt387u (Ching: Keep go)",
+    "status": "kinematic_geometric_model_not_CAD",
+    "replaces": "CAD motion study (no CAD software on box: no FreeCAD/OpenSCAD/CadQuery)",
+    "gaps_vs_CAD": [
+      "no clearances / tolerances / thermal distortion",
+      "no apex-seal spring, tilt in groove, or chatter dynamics",
+      "rotor flank = ideal inner envelope (no parallel offset a, no recess shape)",
+      "side-port opening by rotor flank not modelled in detail; port edges are apex-passage proxies",
+      "no gas dynamics for port timing"
+    ]
+  },
+  "inputs": {
+    "e_mm": 11.6,
+    "R_mm": 80.9,
+    "b_mm": 61.7,
+    "K_t": 6.974137931034483,
+    "rated_rpm": 6000,
+    "peak_rpm": 6500,
+    "note": "K_t = 80.9/11.6 = 6.974 ≈ 7 (spec rounding)"
+  },
+  "apex_trajectory": {
+    "result": "All three apexes lie on the housing trochoid (max deviation below)",
+    "apex_on_housing_max_deviation_mm": 0.0018174204370997593,
+    "csv": "m1_apex_trajectory.csv"
+  },
+  "apex_sliding": {
+    "arc_per_eccentric_shaft_rev_mm": 161.91302969302765,
+    "arc_per_chamber_cycle_1080deg_mm": 485.739089079083,
+    "spec_v01_paper_mm_per_shaft_rev": 162.0,
+    "delta_vs_spec_mm": -0.08697030697234709,
+    "housing_perimeter_mm": 532.1093916842019,
+    "perimeter_over_3_mm": 177.3697972280673,
+    "ds_dtheta_closed_form_max_dev": 1.4210854715202004e-14,
+    "speed_by_rpm": {
+      "6000": {
+        "avg_m_s": 16.191302969302765,
+        "peak_m_s": 24.232151334689274,
+        "min_m_s": 9.655161422032633
+      },
+      "6500": {
+        "avg_m_s": 17.54057821674466,
+        "peak_m_s": 26.251497279246713,
+        "min_m_s": 10.45975820720202
+      }
+    },
+    "csv": "m1_apex_sliding.csv"
+  },
+  "waist_curvature_contact": {
+    "design_point": {
+      "K_t": 6.974137931034483,
+      "kappa_waist_alpha_90_per_mm": -0.011057730765430228,
+      "kappa_min_per_mm": -0.011057730765430226,
+      "kappa_max_per_mm": 0.01490650962723229,
+      "alpha_of_kappa_max_deg": 43.754000000000005,
+      "concave_fraction_of_perimeter": 0.07978937948339275,
+      "inflection_alpha_deg": [
+        77.33,
+        102.67,
+        257.33,
+        282.67
+      ],
+      "waist_concave_radius_mm": 90.43446808510649,
+      "perimeter_mm": 532.1093916842019
+    },
+    "compare_Kt9_same_e": {
+      "K_t": 9.0,
+      "kappa_waist_alpha_90_per_mm": 0.0,
+      "kappa_min_per_mm": 3.5897591503842005e-49,
+      "kappa_max_per_mm": 0.011060349984461922,
+      "alpha_of_kappa_max_deg": 144.73550000000003,
+      "concave_fraction_of_perimeter": 0.0,
+      "inflection_alpha_deg": [],
+      "waist_concave_radius_mm": null,
+      "perimeter_mm": 674.3159961501182
+    },
+    "apex_tip_contact": {
+      "1.0": {
+        "waist_single_point_contact": true,
+        "tip_over_waist_radius": 0.011057730765430226,
+        "relative_curvature_convex_lobe_per_mm": 1.0149065096272323,
+        "relative_curvature_concave_waist_per_mm": 0.9889422692345697
+      },
+      "1.5": {
+        "waist_single_point_contact": true,
+        "tip_over_waist_radius": 0.016586596148145342,
+        "relative_curvature_convex_lobe_per_mm": 0.6815731762938989,
+        "relative_curvature_concave_waist_per_mm": 0.6556089359012364
+      },
+      "2.0": {
+        "waist_single_point_contact": true,
+        "tip_over_waist_radius": 0.022115461530860452,
+        "relative_curvature_convex_lobe_per_mm": 0.5149065096272323,
+        "relative_curvature_concave_waist_per_mm": 0.4889422692345698
+      }
+    },
+    "apex_swing_angle_max_deg": 25.477758504576308,
+    "swing_formula": "asin(3e/R)"
+  },
+  "chamber_volume": {
+    "swept_volume_cc_geometric": 300.86619806015534,
+    "swept_check_3sqrt3eRb_cc": 300.8663081491489,
+    "Vmin_theoretical_envelope_rotor_cc": 17.552970823919054,
+    "theoretical_CR_envelope_rotor": 18.140471608952453,
+    "analytic_formula": "V(θ) = Vmin + Vs/2 · [1 − cos(2/3·(θ − 90°))] for chamber 0 (θ = eccentric shaft)",
+    "analytic_max_deviation_mm2": 1.8189894035458565e-11,
+    "volume_oscillation_period_shaft_deg": 540,
+    "chamber_cycle_shaft_deg": 1080,
+    "chamber0_minima_shaft_deg": [
+      90.0,
+      630.0
+    ],
+    "chamber0_maxima_shaft_deg": [
+      360.0,
+      900.0
+    ],
+    "combustion_TDC_assumption": "chamber 0 combustion TDC = shaft 90° (waist polar 90°); overlap TDC = 630° (opposite waist)",
+    "recess_for_target_CR": {
+      "9.0": {
+        "clearance_plus_recess_cc": 37.60827475751942,
+        "recess_volume_cc": 20.055303933600364,
+        "recess_area_mm2": 325.04544462885514
+      },
+      "10.0": {
+        "clearance_plus_recess_cc": 33.42957756223948,
+        "recess_volume_cc": 15.876606738320426,
+        "recess_area_mm2": 257.31939608298904
+      }
+    },
+    "effective_ratios_with_assumed_ports": {
+      "9.0": {
+        "effective_CR_at_IC_60_ABDC": 8.064177772475876,
+        "expansion_ratio_at_EO_40_BBDC": 8.574530561293626
+      },
+      "10.0": {
+        "effective_CR_at_IC_60_ABDC": 8.947199994035358,
+        "expansion_ratio_at_EO_40_BBDC": 9.521346881455326
+      }
+    },
+    "csv": "m1_chamber_volume.csv"
+  },
+  "port_timing": {
+    "assumption": {
+      "name": "Mazda RENESIS 13B-MSP standard output (side intake + side exhaust)",
+      "url": "https://www.mazda.com/content/dam/mazda/corporate/mazda-com/en/pdf/innovation/monozukuri/technology/tech-review/2003/2003_no002.pdf",
+      "intake_primary_open": "3° ATDC (overlap TDC)",
+      "intake_primary_close": "60° ABDC",
+      "exhaust_open": "40° BBDC",
+      "exhaust_close": "3° BTDC (overlap TDC)"
+    },
+    "comparison_peripheral": {
+      "name": "Mazda 13B-REW peripheral exhaust (comparison only)",
+      "intake_primary_open": "45° ATDC",
+      "intake_primary_close": "50° ABDC",
+      "exhaust_open": "75° BBDC",
+      "exhaust_close": "48° ATDC"
+    },
+    "events_chamber0": {
+      "exhaust_open": {
+        "shaft_angle_abs_deg": 320.0,
+        "shaft_angle_rel_combustion_TDC_deg": 230.0,
+        "leading_apex_housing_polar_deg": 234.8804498197984,
+        "trailing_apex_housing_polar_deg": 101.55139706111297
+      },
+      "exhaust_close": {
+        "shaft_angle_abs_deg": 627.0,
+        "shaft_angle_rel_combustion_TDC_deg": 537.0,
+        "leading_apex_housing_polar_deg": 322.2352864721677,
+        "trailing_apex_housing_polar_deg": 215.44775074963667
+      },
+      "intake_open": {
+        "shaft_angle_abs_deg": 633.0,
+        "shaft_angle_rel_combustion_TDC_deg": 543.0,
+        "leading_apex_housing_polar_deg": 324.5522492503633,
+        "trailing_apex_housing_polar_deg": 217.76471352783233
+      },
+      "intake_close": {
+        "shaft_angle_abs_deg": 960.0,
+        "shaft_angle_rel_combustion_TDC_deg": 870.0,
+        "leading_apex_housing_polar_deg": 83.2439381556301,
+        "trailing_apex_housing_polar_deg": 312.15529078752746
+      }
+    },
+    "csv": "m1_port_timing.csv"
+  },
+  "pages": {
+    "m1": {
+      "title": "M1 運動學／密封弧長",
+      "canvas_id": "453b84a4-d888-4850-82e2-4ab3a22fa770",
+      "url": "https://cursor.com/canvas/store-3bed452e-50f3-4042-8c5c-418575221244/453b84a4-d888-4850-82e2-4ab3a22fa770"
+    },
+    "spec_v01_linked": {
+      "canvas_id": "514b078f-84f9-42ae-8389-fa5e41739e24",
+      "url": "https://cursor.com/canvas/store-3bed452e-50f3-4042-8c5c-418575221244/514b078f-84f9-42ae-8389-fa5e41739e24"
+    }
+  },
+  "files": [
+    "m1_kinematics_seal.md",
+    "m1_kinematics_seal.json",
+    "m1_kinematics_seal.py",
+    "m1_apex_trajectory.csv",
+    "m1_chamber_volume.csv",
+    "m1_apex_sliding.csv",
+    "m1_port_timing.csv"
+  ],
+  "m2_recommendation": "Kinematics shows no blocker for M2 cold seal/motoring rig; before M2 fix rotor recess volume (CR 9 vs 10) and side-port positions (needs CAD)."
+}

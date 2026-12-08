@@ -1,0 +1,99 @@
+{
+  "metadata": {
+    "title": "Simplified SFC / emissions model",
+    "generated": "2026-12-08",
+    "timezone": "Asia/Hong_Kong",
+    "status": "literature_order_of_magnitude",
+    "not_CFD": true,
+    "confidence": "low_to_medium"
+  },
+  "method": {
+    "eta_brake": "η_b = η_i × η_m",
+    "eta_m": "BMEP / (BMEP+FMEP)",
+    "BSFC": "3.6e6 / (η_b × LHV)",
+    "LHV_gasoline_kJ_per_kg": 43500,
+    "LHV_diesel_kJ_per_kg": 42600
+  },
+  "scenarios": [
+    {
+      "name": "RENESIS_map_best_lit",
+      "eta_indicated": 0.4,
+      "FMEP_MPa": 0.25,
+      "BMEP_MPa": 0.6,
+      "eta_mechanical": 0.706,
+      "eta_brake": 0.339,
+      "BSFC_g_per_kWh": 257.4,
+      "note": "Measured map best from SAE 2021-01-0638 — use as anchor, not model output",
+      "model_derived_BSFC_for_comparison": 293,
+      "calibration_gap_note": "Simple η_i×η_m over-predicts BSFC ~14% vs map — treat concept bands ±15%."
+    },
+    {
+      "name": "concept_SI_good_seal",
+      "eta_indicated": 0.38,
+      "FMEP_MPa": 0.28,
+      "BMEP_MPa": 1.0,
+      "eta_mechanical": 0.781,
+      "eta_brake": 0.297,
+      "BSFC_g_per_kWh": 279.0,
+      "note": "Optimistic SI rotary first article"
+    },
+    {
+      "name": "concept_SI_leaky",
+      "eta_indicated": 0.32,
+      "FMEP_MPa": 0.35,
+      "BMEP_MPa": 0.8,
+      "eta_mechanical": 0.696,
+      "eta_brake": 0.223,
+      "BSFC_g_per_kWh": 372.0,
+      "note": "Classic Wankel-like leak + friction"
+    },
+    {
+      "name": "concept_CI_HEHC_like",
+      "eta_indicated": 0.45,
+      "FMEP_MPa": 0.3,
+      "BMEP_MPa": 1.1,
+      "eta_mechanical": 0.786,
+      "eta_brake": 0.354,
+      "BSFC_g_per_kWh": 239.0,
+      "note": "If fixed chamber CI path; not spherical default"
+    }
+  ],
+  "benchmarks_public": [
+    {
+      "name": "Mazda 13B-MSP RENESIS best BSFC",
+      "BSFC_g_per_kWh": 257.4,
+      "eta_th_pct": 33.9,
+      "condition": "2000 rpm, 6.0 bar BMEP",
+      "url": "https://doi.org/10.4271/2021-01-0638"
+    },
+    {
+      "name": "LiquidPiston XTS-210 target at maturity",
+      "BSFC_g_per_kWh": "<350",
+      "url": "https://liquidpiston.com/xts-210-engine-liquidpiston"
+    },
+    {
+      "name": "LiquidPiston X4 mature target (brochure secondary)",
+      "BSFC_g_per_kWh": 185,
+      "note": "CI-HEHC claim; not XTS-210 measured",
+      "url": "https://docslib.org/doc/6208313/power-reimagined-compact-quiet-low-vibration-high-efficiency-rotary-engines"
+    },
+    {
+      "name": "Modern 2.0L turbo GDI best (Honda TR order)",
+      "BSFC_g_per_kWh": 230,
+      "url": "https://global.honda.com/en/technical-review/PDF/028-1/028-1_133e.pdf"
+    }
+  ],
+  "concept_first_article_band_g_per_kWh": {
+    "optimistic_SI": 280,
+    "likely_SI_leaky": 350,
+    "poor_seal": 420,
+    "note": "Band from scenarios + RENESIS floor; first article unlikely to beat RENESIS map best without fixed-seal + good CR.",
+    "model_uncertainty_pct": 15
+  },
+  "emissions_qualitative": {
+    "HC": "Rotary classic risk: long quench + apex leak + oil — expect high HC until seal/oil strategy proven.",
+    "NOx": "Follows peak T and AFR; not modeled.",
+    "PM_oil": "Oil metering / SPARCS-like recirculation affects PM and ash.",
+    "confidence": "qualitative only"
+  }
+}

@@ -1,0 +1,118 @@
+{
+  "metadata": {
+    "title": "Freedom-to-operate sketch (NOT legal opinion)",
+    "generated": "2026-12-08",
+    "timezone": "Asia/Hong_Kong",
+    "disclaimer": "非正式法律意見。狀態來自公開 Google Patents / 二次彙整，未做完整 clearance、未查 USPTO Patent Center 維護費細節、未覆蓋全球家族。上線／融資前須專利律師。"
+  },
+  "okabe_US4877379": {
+    "title": "Rotary mechanism for three-dimensional volumetric change",
+    "url": "https://patents.google.com/patent/US4877379",
+    "filed": "1987-06-25",
+    "granted": "1989-10-31",
+    "google_status": "Expired - Fee Related",
+    "lapse_note": "LAPS for failure to pay maintenance fees; FP effective 1997-11-05 per Google Patents legal events. Anticipated expiration also listed 2007-06-25.",
+    "assessment": "US patent rights appear expired / unenforceable. Spherical precessing conical-rotor *as disclosed in Okabe* is prior art — free to study, not novel to re-patent as-is.",
+    "can_copy_features": [
+      "Basic spherical precessing rotor + spherical peritrochoid housing geometry as taught",
+      "ω:ω'=1:(1-1/n) gearing concept as published"
+    ],
+    "cannot_rely_on": [
+      "Expired status ≠ freedom vs later patents that improve seals/cooling/combustion on similar kinematics",
+      "EP/JP family may have different histories — check if commercializing outside US"
+    ]
+  },
+  "liquidpiston_key": {
+    "note": "Active portfolio; do not copy X-architecture details into a product without counsel.",
+    "examples": [
+      {
+        "id": "US10221690",
+        "topic": "Intake/exhaust through rotor shaft",
+        "granted": "2019-03-05",
+        "url": "https://patents.google.com/patent/US10221690",
+        "likely_in_force_until_approx": "2037 (20y from 2017-11-06 filing) absent PTA/terminal disclaimer check"
+      },
+      {
+        "id": "US11149547",
+        "topic": "Pressure-loaded face/side seal assembly for epitrochoidal / X-type",
+        "granted": "2021-10-19",
+        "url": "https://patents.google.com/patent/US11149547",
+        "likely_in_force_until_approx": "~2037 from 2017-09-11 family filing — verify"
+      },
+      {
+        "id": "US12742390",
+        "topic": "Two-stroke rotary improved inlet/outlet ports",
+        "granted": "2026-09-22",
+        "url": "https://image-ppubs.uspto.gov/dirsearch-public/print/downloadPdf/12742390",
+        "note": "Very recent grant — treat as in force."
+      },
+      {
+        "id": "US8365698_and_HEHC_family",
+        "topic": "Hybrid cycle / HEHC methods",
+        "url": "https://patents.google.com/patent/US8365698",
+        "note": "Family includes US8794211, US9523310, US10253686 — cycle/combustion claims may block HEHC mimicry."
+      }
+    ],
+    "do_not_copy": [
+      "Inverted X rotor with fixed apex seals as claimed",
+      "Rotor-shaft intake/exhaust channel architecture as claimed",
+      "Specific pressure-loaded multi-surface face seal assemblies as claimed",
+      "HEHC timing/combustion chamber recess claims without design-around analysis"
+    ],
+    "safer_to_study": [
+      "Public brochures performance numbers",
+      "High-level idea 'fixed seal better than moving tip' as engineering principle (implementation must differ)"
+    ]
+  },
+  "aie_sparcs_garside": {
+    "US8424504": {
+      "topic": "Closed-circuit blow-by gas rotor cooling (SPARCS core idea)",
+      "filed": "2009-02-05",
+      "granted": "2013-04-23",
+      "url": "https://patents.google.com/patent/US8424504",
+      "approx_term_end": "2029-02-05 (20y from PCT/US national filing date) — verify PTA",
+      "status_note": "Appears still within term as of 2026-12; AIE claims exclusive licence (2015 press)."
+    },
+    "US20140261291": {
+      "topic": "Compact SPARCS / related",
+      "url": "https://patents.google.com/patent/US20140261291A1",
+      "status": "Abandoned (US application)"
+    },
+    "do_not_copy": [
+      "Self-pressurising blow-by recirculation through rotor + HX + shaft-driven fan as claimed in US8424504 while in force"
+    ],
+    "design_around_directions": [
+      "Liquid oil-cooled rotor (classic Mazda path) — different, heavier",
+      "Open air cooling — higher oil loss",
+      "Heat-pipe / TBC without closed blow-by loop — analyze vs claims",
+      "Wait for expiry (~2029 US estimate) or licence"
+    ]
+  },
+  "summary_table": [
+    {
+      "feature": "Okabe spherical precession geometry",
+      "fto_sketch": "US expired — prior art",
+      "risk": "low for that disclosure"
+    },
+    {
+      "feature": "LiquidPiston X + fixed apex + shaft ports + HEHC",
+      "fto_sketch": "Active patents",
+      "risk": "high if copying"
+    },
+    {
+      "feature": "SPARCS-style closed blow-by rotor cooling",
+      "fto_sketch": "US8424504 likely in force ~to 2029 + exclusive AIE licence narrative",
+      "risk": "high if copying before expiry/licence"
+    },
+    {
+      "feature": "Generic ceramic tip seals / SiC side plates",
+      "fto_sketch": "Multiple assignees (incl. later rotary patents)",
+      "risk": "medium — claim-chart needed"
+    },
+    {
+      "feature": "TBC coatings on housings",
+      "fto_sketch": "Broad prior art in turbines/engines",
+      "risk": "implementation-specific"
+    }
+  ]
+}

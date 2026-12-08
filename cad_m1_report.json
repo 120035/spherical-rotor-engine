@@ -1,0 +1,99 @@
+{
+  "metadata": {
+    "title": "M1 CAD check — CadQuery build",
+    "generated": "2026-12-08",
+    "timezone": "Asia/Hong_Kong",
+    "authorized_by": "pt393u",
+    "tool": "CadQuery 2.8.0 + cadquery-ocp 7.9.3 (venv)",
+    "freecad": "not installed (apt empty; AppImage optional unused — CadQuery sufficient)"
+  },
+  "install": {
+    "venv": "/workspace/spherical-rotor-engine/cad_m1/.venv",
+    "python": "/workspace/spherical-rotor-engine/cad_m1/.venv/bin/python",
+    "packages": "cadquery==2.8.0, cadquery-ocp==7.9.3.1.1, matplotlib, numpy, scipy",
+    "command": "python3 -m venv cad_m1/.venv && .venv/bin/pip install cadquery"
+  },
+  "inputs": {
+    "e_mm": 11.6,
+    "R_mm": 80.9,
+    "b_mm": 61.7,
+    "K_t": 6.974137931034483,
+    "wall_radial_mm": 12.0,
+    "side_plate_mm": 10.0,
+    "rotor_clearance_radial_mm": 0.22,
+    "apex_chamfer_extra_mm": 1.2,
+    "static_CR_target": 9,
+    "recess_target_cc_per_face": 20.055303933600364
+  },
+  "checks_vs_m1": {
+    "Vs_formula_cc": 300.8663081491489,
+    "Vs_from_envelope_cc": 300.8661123701099,
+    "Vs_m1_cc": 300.86619806015534,
+    "Vs_delta_cc": -8.569004546643555e-05,
+    "Vmin_envelope_cc": 17.629606460582792,
+    "theoretical_CR_envelope": 18.065957373626137,
+    "apex_arc_per_shaft_rev_mm": 161.91302969302765,
+    "apex_arc_m1_mm": 161.91302969302765,
+    "apex_arc_delta_mm": 0.0
+  },
+  "recess": {
+    "pocket_length_mm": 70.0,
+    "pocket_width_along_axis_mm": 53.7,
+    "pocket_depth_mm": 5.335276385634574,
+    "volume_each_face_cc": 20.055303933600364,
+    "target_cc": 20.055303933600364,
+    "volume_delta_cc": 0.0,
+    "shape": "rectangular flank pocket ×3 (proxy; not combustion-optimized contour)"
+  },
+  "cad_solid_volumes_cm3": {
+    "housing": 421.8768647453649,
+    "rotor": 737.5731189714954
+  },
+  "ports_proxy": {
+    "assumption": "RENESIS side-port timing angles → housing polar bands as side-plate hole proxies",
+    "exhaust_band_polar_deg": [
+      220,
+      320
+    ],
+    "intake_band_polar_deg": [
+      [
+        330,
+        360
+      ],
+      [
+        0,
+        80
+      ]
+    ],
+    "radial_band_mm": [
+      48,
+      78
+    ],
+    "hole_diameter_mm": 10.0,
+    "note": "NOT true side-port silhouette; CAD placeholders for M2 layout"
+  },
+  "exports": {
+    "step": [
+      "/workspace/spherical-rotor-engine/cad_m1/housing.step",
+      "/workspace/spherical-rotor-engine/cad_m1/rotor.step",
+      "/workspace/spherical-rotor-engine/cad_m1/assembly.step"
+    ],
+    "stl": [
+      "/workspace/spherical-rotor-engine/cad_m1/housing.stl",
+      "/workspace/spherical-rotor-engine/cad_m1/rotor.stl",
+      "/workspace/spherical-rotor-engine/cad_m1/assembly.stl"
+    ],
+    "screenshots": [
+      "/workspace/spherical-rotor-engine/cad_m1/shot_plan.png",
+      "/workspace/spherical-rotor-engine/cad_m1/shot_assembly.png",
+      "/workspace/spherical-rotor-engine/cad_m1/shot_rotor.png"
+    ]
+  },
+  "still_needs_true_motion_study": [
+    "apex seal groove / spring dynamics",
+    "true side-port opening by rotor flank silhouette vs plate",
+    "thermal distortion / clearances stack-up",
+    "rotor flank parallel transfer 'a' vs ideal envelope"
+  ],
+  "intent_v2_closeout_HKT": "2026-12-08 19:15 HKT"
+}

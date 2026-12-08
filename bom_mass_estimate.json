@@ -1,0 +1,93 @@
+{
+  "metadata": {
+    "title": "Bottoms-up BOM mass estimate — first article 15–40 kW",
+    "generated": "2026-12-08",
+    "timezone": "Asia/Hong_Kong",
+    "status": "estimate_with_analogues",
+    "disclaimer": "Not a purchasing BOM. Masses are engineering judgment scaled from public analogues."
+  },
+  "anchors": {
+    "RENESIS_dry_kg_secondary": {
+      "kg": 112,
+      "url": "https://www.motorreviewer.com/engine.php?engine_id=102",
+      "power_kW": 184
+    },
+    "XTS210_kg": {
+      "kg": 21.2,
+      "power_kW": 19.3,
+      "url": "https://liquidpiston.com/xts-210-engine-liquidpiston"
+    },
+    "XTS210_kg_per_kW": 1.1,
+    "RENESIS_kg_per_kW": 0.61
+  },
+  "first_article_15_kW": {
+    "target_power_kW": 15,
+    "basis": "UAV / hybrid genset first article",
+    "parts_kg": {
+      "spherical_or_epitrochoid_housings": 4.5,
+      "end_plates_side_housings": 2.8,
+      "rotor_or_precessing_body": 2.2,
+      "apex_and_side_seals_pack": 0.4,
+      "main_shaft_eccentric_or_precession_journal": 1.2,
+      "bearings_gears_PTO": 1.5,
+      "cooling_HX_pump_or_SPARCS_analog_ducting": 2.0,
+      "oil_system_sump_pump_lines": 1.0,
+      "ignition_ecu_sensors_harness": 0.8,
+      "intake_throttle_exhaust_manifold": 1.2,
+      "mounts_fasteners_misc": 0.8
+    },
+    "subtotal_kg": 18.4
+  },
+  "first_article_40_kW": {
+    "target_power_kW": 40,
+    "basis": "scale ~ linear on structural + cooling; seals/electronics sublinear",
+    "parts_kg": {
+      "spherical_or_epitrochoid_housings": 9.0,
+      "end_plates_side_housings": 5.5,
+      "rotor_or_precessing_body": 4.5,
+      "apex_and_side_seals_pack": 0.7,
+      "main_shaft_eccentric_or_precession_journal": 2.5,
+      "bearings_gears_PTO": 3.0,
+      "cooling_HX_pump_or_SPARCS_analog_ducting": 4.5,
+      "oil_system_sump_pump_lines": 2.0,
+      "ignition_ecu_sensors_harness": 1.0,
+      "intake_throttle_exhaust_manifold": 2.5,
+      "mounts_fasteners_misc": 1.5
+    },
+    "subtotal_kg": 36.7
+  },
+  "implied_kg_per_kW": {
+    "at_15_kW": 1.23,
+    "at_40_kW": 0.92,
+    "compare_XTS210": 1.1,
+    "compare_RENESIS": 0.61
+  },
+  "full_size_dual_concept": {
+    "target_power_kW_band": [
+      163,
+      378
+    ],
+    "note": "163=nc2 band low; 378=nc1 geometric high from power_check",
+    "renesis_anchor_kg": 112,
+    "renesis_power_kW": 184,
+    "naive_power_ratio_scale_kg": [
+      99.0,
+      230.0
+    ],
+    "judgment_dry_kg_band": [
+      90,
+      160
+    ],
+    "judgment_rationale": "Spherical housings + precession PTO heavier than 2D trochoid per kW at TRL1-2; 45–55 kg at 360–420 kW (=7–9 kW/kg) is ~4–5× better than RENESIS 1.64 kW/kg — not credible without radical materials proof.",
+    "vs_concept_45_55_kg": "NOT credible for automotive dual-rotor class; possibly only if carbon/CMC structure + no accessories + unverified. Reject as baseline."
+  },
+  "verdict_on_45_55_kg": {
+    "credible": false,
+    "for_what": "Not for 360–420 kW class dry mass with accessories.",
+    "maybe_if": "Bare core only, exotic CMC/AM, no cooling pack — still optimistic vs XTS-210 kg/kW.",
+    "use_instead_first_article_kg": [
+      18.4,
+      36.7
+    ]
+  }
+}

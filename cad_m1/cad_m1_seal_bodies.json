@@ -1,0 +1,290 @@
+{
+  "title": "M2 真密封件 CAD",
+  "generated_local": "2026-12-08 19:14 HKT",
+  "design_point": {
+    "e_mm": 11.6,
+    "R_mm": 80.9,
+    "b_mm": 61.7,
+    "K_t": 6.974137931034483,
+    "CR_static": 9,
+    "recess_cc_per_face": 20.055303933600364
+  },
+  "architecture": "A classic 2D Wankel moving seals on rotor (textbook); no LP/SPARCS/patent geometry",
+  "apex_seal": {
+    "count": 3,
+    "thickness_tangential_mm": 1.9,
+    "radial_height_mm": 5.4,
+    "axial_length_mm": 60.4,
+    "groove_width_mm": 2.0,
+    "groove_depth_mm": 6.0,
+    "cold_side_gap_each_mm": 0.05,
+    "cold_end_gap_each_mm": 0.6500000000000021,
+    "spring_pocket_radial_mm": 0.5,
+    "protrusion_past_rotor_tip_mm": 0.1,
+    "working_face": "flat_with_optional_light_arc_note",
+    "self_check_thickness_plus_2gaps_mm": 2.0,
+    "groove_root_r_mm": 74.9,
+    "seal_inner_r_mm": 75.38,
+    "seal_outer_r_mm": 80.78,
+    "spring_force_direction": "radially_outward_toward_housing_trochoid",
+    "assumption": true
+  },
+  "side_seal": {
+    "count": 6,
+    "faces": 2,
+    "segments_per_face": 3,
+    "thickness_mm": 0.9,
+    "height_into_groove_mm": 2.2,
+    "segment_lengths_mm": [
+      134.426,
+      134.426,
+      134.426
+    ],
+    "groove_width_mm": 1.0,
+    "groove_depth_mm": 2.5,
+    "cold_side_gap_each_mm": 0.05,
+    "end_trim_each_mm": 0.05,
+    "spring_pocket_mm": 0.25,
+    "protrusion_past_rotor_face_mm": 0.05,
+    "centreline_inset_from_ideal_flank_mm": 4.0,
+    "self_check_thickness_plus_2gaps_mm": 1.0,
+    "sweeps_side_ports": true,
+    "port_edge_note": "側密封掃過側口邊緣；模型只標註，無 CFD／邊緣倒角優化",
+    "spring_force_direction": "axially_outward_toward_side_plate",
+    "assumption": true
+  },
+  "corner_seal": {
+    "count": 6,
+    "geometry": "intent_v2_endband_plate_plus_stem",
+    "outer_r_mm": 80.85,
+    "radial_height_mm": 5.7,
+    "tangential_width_mm": 2.8,
+    "pin_diameter_mm": 2.8,
+    "pin_axial_length_mm": 3.5,
+    "block_radial_mm": 5.7,
+    "sealing_axial_mm": 0.675,
+    "cold_gap_to_apex_seal_mm": 0.025,
+    "cold_gap_to_side_seal_mm": 0.15,
+    "protrusion_past_rotor_face_mm": 0.05,
+    "radial_float_travel_min_mm": 0.2,
+    "axial_spring_stroke_min_mm": 0.15,
+    "spring_radial": "radially_outward_toward_housing",
+    "spring_axial": "axially_outward_toward_side_plate",
+    "positions": [
+      {
+        "face": "bottom",
+        "apex_index": 0,
+        "xy_mm": [
+          78.0,
+          0.0
+        ],
+        "z_center_mm": 0.288,
+        "outer_r_mm": 80.85
+      },
+      {
+        "face": "bottom",
+        "apex_index": 1,
+        "xy_mm": [
+          -39.0,
+          67.55
+        ],
+        "z_center_mm": 0.288,
+        "outer_r_mm": 80.85
+      },
+      {
+        "face": "bottom",
+        "apex_index": 2,
+        "xy_mm": [
+          -39.0,
+          -67.55
+        ],
+        "z_center_mm": 0.288,
+        "outer_r_mm": 80.85
+      },
+      {
+        "face": "top",
+        "apex_index": 0,
+        "xy_mm": [
+          78.0,
+          0.0
+        ],
+        "z_center_mm": 61.413,
+        "outer_r_mm": 80.85
+      },
+      {
+        "face": "top",
+        "apex_index": 1,
+        "xy_mm": [
+          -39.0,
+          67.55
+        ],
+        "z_center_mm": 61.413,
+        "outer_r_mm": 80.85
+      },
+      {
+        "face": "top",
+        "apex_index": 2,
+        "xy_mm": [
+          -39.0,
+          -67.55
+        ],
+        "z_center_mm": 61.413,
+        "outer_r_mm": 80.85
+      }
+    ],
+    "assumption": true,
+    "note": "intent v2: seals A window; D=0.025; radial float ≥0.20 / axial stroke ≥0.15 required (springs not solid)"
+  },
+  "thermal_gaps": {
+    "materials": {
+      "housing": "cast_iron_or_Al_with_Fe_liner_assumed",
+      "rotor": "aluminum_alloy_assumed",
+      "apex_seal": "cast_iron_assumed",
+      "side_seal": "cast_iron_assumed",
+      "corner_seal": "cast_iron_or_steel_pin_assumed",
+      "alpha_1e-6_per_K": {
+        "aluminum_alloy": 23.0,
+        "cast_iron": 11.0,
+        "steel": 12.0
+      }
+    },
+    "T_ref_C": 20.0,
+    "T_cold_drag": {
+      "coolant_inlet_C": 30.0,
+      "oil_inlet_C": 40.0,
+      "seal_bulk_assumed_C": 35.0,
+      "housing_bore_assumed_C": 30.0,
+      "rotor_assumed_C": 40.0
+    },
+    "T_hot_fire_assumed": {
+      "note": "熱機假設欄；未實測",
+      "housing_bore_assumed_C": 105.0,
+      "housing_range_C": [
+        90.0,
+        120.0
+      ],
+      "rotor_assumed_C": 150.0,
+      "apex_seal_assumed_C": 200.0,
+      "side_seal_assumed_C": 120.0,
+      "oil_assumed_C": 100.0
+    },
+    "method": "isotropic_linear_expansion_estimate; no FEA; assumption",
+    "rows": [
+      {
+        "item": "apex_tangential_gap_each_side",
+        "cold_mm": 0.0503,
+        "hot_mm": 0.0511,
+        "note": "影響側向洩漏／顫振；Al 槽脹快過 CI 密封 → 熱態間隙略增"
+      },
+      {
+        "item": "apex_axial_end_gap_each",
+        "cold_mm": 0.6592,
+        "hot_mm": 0.6824,
+        "note": "影響 apex 端→corner／側密封交接洩漏（blow-by）"
+      },
+      {
+        "item": "side_seal_groove_gap_each_side",
+        "cold_mm": 0.0502,
+        "hot_mm": 0.051,
+        "note": "影響側板洩漏同側密封摩擦（FMEP）"
+      },
+      {
+        "item": "apex_radial_spring_pocket",
+        "cold_mm": 0.5,
+        "hot_mm": 0.5,
+        "note": "彈簧腔；無實體彈簧；彈力方向徑向向外"
+      },
+      {
+        "item": "rotor_to_housing_radial_clearance",
+        "cold_mm": 0.22,
+        "hot_mm": 0.0538,
+        "note": "冷態 0.22；熱態名義 +0.0538；STEP 已重匯 intent v2"
+      },
+      {
+        "item": "corner_to_apex_gap",
+        "cold_mm": 0.025,
+        "hot_mm": 0.025,
+        "note": "intent v2 D=0.025 (band 0.02–0.03)；靜態洩漏"
+      },
+      {
+        "item": "corner_to_side_gap",
+        "cold_mm": 0.15,
+        "hot_mm": 0.15,
+        "note": "intent v2 B 端隙 0.15；軸向高度用側隙膜 0.12"
+      },
+      {
+        "item": "corner_radial_float_travel",
+        "cold_mm": 0.2,
+        "hot_mm": 0.2,
+        "note": "規格：≥0.20 解決熱態頂硬 0.166 vs 冷隙 0.05"
+      },
+      {
+        "item": "corner_axial_spring_stroke",
+        "cold_mm": 0.15,
+        "hot_mm": 0.15,
+        "note": "規格：≥0.15；冷態突出 0.05（唔再用 0.20 硬干涉）"
+      }
+    ],
+    "m2_links": {
+      "blow_by_static_leak": [
+        "apex_tangential_gap_each_side",
+        "apex_axial_end_gap_each",
+        "corner_to_apex_gap",
+        "corner_to_side_gap",
+        "side_seal_groove_gap_each_side"
+      ],
+      "fmep_friction": [
+        "apex protrusion + spring load (not modelled as force)",
+        "side_seal protrusion + spring load",
+        "oil viscosity at oil_inlet 40 C cold drag"
+      ]
+    }
+  },
+  "volumes_cc": {
+    "apex_pack": 1.859112000000001,
+    "side_pack": 1.5948270912225913,
+    "corner_pack": 0.17085524761787066,
+    "seal_pack": 3.5411562816401734
+  },
+  "assembly_note": "rotor_grooved + seal_pack",
+  "exports": {
+    "apex_seals_step": "/workspace/spherical-rotor-engine/cad_m1/seals/apex_seals.step",
+    "apex_seals_stl": "/workspace/spherical-rotor-engine/cad_m1/seals/apex_seals.stl",
+    "side_seals_step": "/workspace/spherical-rotor-engine/cad_m1/seals/side_seals.step",
+    "side_seals_stl": "/workspace/spherical-rotor-engine/cad_m1/seals/side_seals.stl",
+    "corner_seals_step": "/workspace/spherical-rotor-engine/cad_m1/seals/corner_seals.step",
+    "corner_seals_stl": "/workspace/spherical-rotor-engine/cad_m1/seals/corner_seals.stl",
+    "seal_pack_step": "/workspace/spherical-rotor-engine/cad_m1/seals/seal_pack.step",
+    "seal_pack_stl": "/workspace/spherical-rotor-engine/cad_m1/seals/seal_pack.stl",
+    "assembly_with_seals_step": "/workspace/spherical-rotor-engine/cad_m1/assembly_with_seals.step",
+    "assembly_with_seals_stl": "/workspace/spherical-rotor-engine/cad_m1/assembly_with_seals.stl",
+    "screenshots": {
+      "apex_section": "/workspace/spherical-rotor-engine/cad_m1/shot_seal_apex_section.png",
+      "corner_closeup": "/workspace/spherical-rotor-engine/cad_m1/shot_seal_corner_closeup.png",
+      "exploded": "/workspace/spherical-rotor-engine/cad_m1/shot_seal_exploded.png"
+    }
+  },
+  "still_needs": [
+    "彈簧實體同彈力／預壓曲線（徑向浮動≥0.20／軸向行程≥0.15）",
+    "密封件鍍層／表面粗糙度",
+    "實測熱變形（FEA 或熱態量測）疊加公差",
+    "側口邊緣支撐橋優化",
+    "計量潤滑噴油對竄油門檻嘅扣減（M2 計劃暫未計）",
+    "RFQ／落單（要 Ching 授權）"
+  ],
+  "intent_v2": {
+    "B_section_mm": [
+      0.15,
+      0.12
+    ],
+    "D_mm": 0.025,
+    "corner_outer_r_mm": 80.85,
+    "leak_nominal_Lpm_per_ch": 19.78,
+    "leak_optimistic_Lpm_per_ch": 11.15
+  },
+  "awaiting_ching": [
+    "密封材料確認（暫定鑄鐵密封＋鋁轉子）",
+    "熱機溫度欄（暫定殼 90–120°C，報告用 105°C）"
+  ],
+  "elapsed_s": 8.5
+}

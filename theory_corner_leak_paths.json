@@ -1,0 +1,75 @@
+{
+ "title": "Corner 交接漏路理論",
+ "generated_local": "2026-12-08 18:2x HKT",
+ "authorized_by": "pt412u",
+ "status": "paper theory + CAD section measurement (STL slices, rotor frame); no leak measurement, no CFD",
+ "not_done": ["RFQ letter", "order", "STEP re-export", "change M2 gate numbers", "patent corner seal geometry"],
+ "cad_measured": {
+  "housing_bore_x_at_apex_mm": 80.90,
+  "rotor_slot_mouth_x_mm": 79.37,
+  "apex_tip_chamfer_mm": 1.2,
+  "apex_slot_width_mm": 2.0,
+  "apex_seal_z_mm": [0.65, 61.05],
+  "apex_axial_end_gap_each_mm": 0.65,
+  "corner_x_mm": [75.16, 78.66],
+  "corner_tangential_half_width_mm": 1.4,
+  "corner_z_mm": [-0.2, 4.3],
+  "corner_overlap_apex_mm3": 22.2,
+  "corner_overlap_rotor_mm3": 12.0,
+  "corner_bore_in_rotor": false,
+  "side_seal_end_xy_mm": [74.29, 3.86],
+  "side_seal_end_to_corner_mm": [2.55, 2.60],
+  "nominal_corner_to_side_gap_mm": 0.15,
+  "corner_outer_to_housing_mm": 2.24,
+  "rotor_face_to_side_plate_each_mm": 0.12
+ },
+ "topology": {
+  "junctions_per_chamber": 4,
+  "paths": [
+   {"id": "A", "name": "apex 軸端槽窗口", "section": "axial 0.65 x tangential 2.0", "area_mm2": 1.30, "radial_length_mm": 2.24, "connects": "adjacent chamber <-> adjacent chamber at housing"},
+   {"id": "B", "name": "側密封端缺口經側隙", "section": "side clearance 0.12 x corridor width 1-4 (assumed)", "length_mm": 2.6, "relation": "series with A", "destination": "undetermined (adjacent chamber or rotor interior)"},
+   {"id": "C", "name": "corner 兩側槽側細縫", "section": "0.05 x 0.65 each side", "length_mm": 3.5, "relation": "parallel with A"}
+  ]
+ },
+ "leakage_Lpm": {
+  "conditions": "0.5 MPa gauge, std state, air 20 C",
+  "ideal_choked_orifice_Lpm_per_mm2": 70.73,
+  "intent_previous": {
+   "series_per_junction": [4.2, 5.6],
+   "corner_side_per_junction": [5.7, 7.6],
+   "apex_end_per_junction": [6.1, 8.1],
+   "per_chamber_band": [17, 32]
+  },
+  "cad_as_built": {
+   "A_slot_per_junction": 77,
+   "A_slot_per_chamber": 300,
+   "A_cd_eff": 0.84,
+   "C_slivers_per_junction": 3.6,
+   "C_slivers_per_chamber": 14,
+   "B_side_film_per_side_end_width_1_2_3_4": [7, 14, 21, 28]
+  },
+  "narrowed_band": "intent gaps still 17-32 L/min per chamber; CAD as-built A window ~300 L/min per chamber"
+ },
+ "m2_gates_unchanged": {"static_leak_must_Lpm": 54, "static_leak_target_Lpm": 18},
+ "verdict": {
+  "cad_simplified_corner": "fails both 54 and 18; corner window is structural bottleneck for 1% target",
+  "cause": "simplified placeholder corner not sealed (overlaps, no bore, side-seal ends 2.6 mm away, 1.2 mm tip chamfer)",
+  "design_itself": "not proven unable; needs intent corner geometry"
+ },
+ "paper_mitigations": [
+  "extend corner radially to rotor tip / housing to plug A window",
+  "reduce apex axial end gap 0.65",
+  "extend side-seal ends to corner (2.6 -> 0.15 mm)",
+  "cut real corner bore in rotor to remove overlaps",
+  "resolve corner axial interference with side plate (protrusion 0.2 vs side clearance 0.12)"
+ ],
+ "spring_link": "apex spring preload 20-40 N/piece only seats apex/side seals; corner window is a geometric opening that spring force cannot close",
+ "next_theory_options": [
+  "define intent corner geometry and recompute with same model",
+  "simplified steady thermal resistance network"
+ ],
+ "files": {
+  "scripts": ["theory_corner/corner_leak.py", "theory_corner/sweep.py", "theory_corner/sweep2.py"],
+  "section_image": "theory_corner/corner_sections_v2.png"
+ }
+}

@@ -1,0 +1,79 @@
+{
+  "metadata": {
+    "title": "Spherical Rotor Engine (3D Wankel Evolution) Data Summary",
+    "generated": "2026-12-08",
+    "purpose": "Structured data for AI/agent parsing and further design iteration",
+    "status": "conceptual_estimation"
+  },
+  "concept": {
+    "description": "Evolution of 2D Wankel epitrochoid rotary engine to 3D spherical precessing mechanism with triangular conical rotor",
+    "prior_art": "US4877379A",
+    "goal": "Higher volumetric efficiency and power density via 3D geometry"
+  },
+  "geometry": {
+    "n_tips": 3,
+    "generating_angle_R_deg": 90,
+    "inclination_angle_theta_deg": 14,
+    "angular_velocity_ratio": "3:2",
+    "sphere_radius_mm": 120,
+    "effective_working_volume_fraction": [0.60, 0.65],
+    "stroke_volume_ratio_range": [0.20, 0.26],
+    "notes": "theta range 12-18 deg; 18 deg ~26% ratio. Scale all linear dims with r, volumes with r^3"
+  },
+  "performance": {
+    "configuration": "dual_rotor",
+    "single_rotor_Vs_L": [0.86, 0.90],
+    "total_displacement_L": [1.7, 1.8],
+    "max_speed_rpm": [10000, 10500],
+    "BMEP_MPa": [1.15, 1.2],
+    "power_kW": [360, 420],
+    "mass_kg": [45, 55],
+    "power_density_kW_per_kg": [7, 9],
+    "power_density_kW_per_L": [210, 260],
+    "benchmarks": {
+      "czinger_21C_kW_per_L": 245,
+      "high_end_concepts_kW_per_L": ">300"
+    }
+  },
+  "cmc_seals": {
+    "recommended_materials": ["SiC/SiC", "fiber-reinforced Si3N4"],
+    "properties": {
+      "flexural_strength_MPa_RT": [700, 1000],
+      "flexural_retention_high_temp": "70-90%",
+      "tensile_strength_MPa_RT": [200, 350],
+      "tensile_strength_MPa_high_temp": [180, 300],
+      "fracture_toughness_MPa_m_0.5": [5.5, 8.5],
+      "compressive_strength_MPa": [2500, 3000],
+      "max_use_temp_C_air": [1200, 1400],
+      "creep_rate_s-1": "1e-8 to 1e-6 @ 100-150 MPa, 1300-1400C"
+    },
+    "design_allowable_tensile_MPa": [200, 300],
+    "advantages": ["low mass reduces chatter", "dimensional stability", "high-temp capability"]
+  },
+  "cooling": [
+    "SPARCS (air through rotor)",
+    "enhanced fins / heat pipes",
+    "thermal barrier coatings (TBC/YSZ, 20-30% heat loss reduction)",
+    "optimized liquid cooling jackets (AM channels)",
+    "hybrid oil-cooled rotor + air/liquid housing"
+  ],
+  "combustion": {
+    "chamber_shape": "spherical-triangular",
+    "benefits": ["shorter flame path", "stronger turbulence from precession"],
+    "recommendations": ["dual spark or jet ignition", "rotor face recesses", "CR 8-11"],
+    "challenges": ["wall quenching", "hotspots"]
+  },
+  "reference_2d_wankel": {
+    "generating_radius_mm": 105,
+    "eccentricity_mm": 15,
+    "rotor_width_mm": 80,
+    "displacement_cm3": 654,
+    "typical_speed_limit_rpm": [7000, 9000]
+  },
+  "design_constraints": [
+    "material strength primary limit",
+    "theta <=15 deg recommended with CMC",
+    "dual rotor 180 deg phase for balance",
+    "output via eccentric disc or spherical spline"
+  ]
+}

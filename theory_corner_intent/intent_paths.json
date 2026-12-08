@@ -1,0 +1,261 @@
+{
+ "ideal_choked_orifice_Lpm_per_mm2": 70.72743406001229,
+ "paths": [
+  {
+   "id": "A_cad",
+   "desc": "CAD 實況 A 槽窗口：軸向 0.65 × 切向 2.0，徑向長 2.24",
+   "section_mm": [
+    0.65,
+    2.0
+   ],
+   "area_mm2": 1.3,
+   "length_mm": 2.244,
+   "duct_Lpm_per_junction": 76.98664182132177,
+   "laminar_slit_Lpm_per_junction": 117219.83057394464,
+   "used_Lpm_per_junction": 76.98664182132177,
+   "used_Lpm_per_chamber": 307.9465672852871,
+   "mult_per_junction": 1,
+   "note": ""
+  },
+  {
+   "id": "A_intent_h5um",
+   "desc": "意圖 A'：corner 外面↔殼 徑向隙 0.005 mm；接觸級 5 μm（徑向可貼殼）",
+   "section_mm": [
+    0.005,
+    0.65
+   ],
+   "area_mm2": 0.0032500000000000003,
+   "length_mm": 2.8,
+   "duct_Lpm_per_junction": 0.05002624082547242,
+   "laminar_slit_Lpm_per_junction": 0.013896941029582194,
+   "used_Lpm_per_junction": 0.013896941029582194,
+   "used_Lpm_per_chamber": 0.055587764118328775,
+   "mult_per_junction": 1,
+   "note": ""
+  },
+  {
+   "id": "A_intent_h10um",
+   "desc": "意圖 A'：corner 外面↔殼 徑向隙 0.01 mm；接觸級 10 μm",
+   "section_mm": [
+    0.01,
+    0.65
+   ],
+   "area_mm2": 0.006500000000000001,
+   "length_mm": 2.8,
+   "duct_Lpm_per_junction": 0.23424651741854827,
+   "laminar_slit_Lpm_per_junction": 0.11117552823665755,
+   "used_Lpm_per_junction": 0.11117552823665755,
+   "used_Lpm_per_chamber": 0.4447021129466302,
+   "mult_per_junction": 1,
+   "note": ""
+  },
+  {
+   "id": "A_intent_h50um",
+   "desc": "意圖 A'：corner 外面↔殼 徑向隙 0.05 mm；剛性 corner 冷態幾何隙 0.05（corner 外面＝apex 外面 x 80.85）",
+   "section_mm": [
+    0.05,
+    0.65
+   ],
+   "area_mm2": 0.0325,
+   "length_mm": 2.8,
+   "duct_Lpm_per_junction": 1.8143374413314466,
+   "laminar_slit_Lpm_per_junction": 13.896941029582193,
+   "used_Lpm_per_junction": 1.8143374413314466,
+   "used_Lpm_per_chamber": 7.257349765325786,
+   "mult_per_junction": 1,
+   "note": ""
+  },
+  {
+   "id": "A_intent_h95um",
+   "desc": "意圖 A'：corner 外面↔殼 徑向隙 0.095 mm；剛性 corner 熱態（0.05 − 相對收窄，若為負＝頂硬；此處列 0 用）",
+   "section_mm": [
+    0.095,
+    0.65
+   ],
+   "area_mm2": 0.061750000000000006,
+   "length_mm": 2.8,
+   "duct_Lpm_per_junction": 3.5543719560844296,
+   "laminar_slit_Lpm_per_junction": 95.31911852190423,
+   "used_Lpm_per_junction": 3.5543719560844296,
+   "used_Lpm_per_chamber": 14.217487824337718,
+   "mult_per_junction": 1,
+   "note": ""
+  },
+  {
+   "id": "A_intent_h220um",
+   "desc": "意圖 A'：corner 外面↔殼 徑向隙 0.22 mm；剛性 corner 冷態留 0.22（熱態不頂硬）",
+   "section_mm": [
+    0.22,
+    0.65
+   ],
+   "area_mm2": 0.14300000000000002,
+   "length_mm": 2.8,
+   "duct_Lpm_per_junction": 8.377677575871093,
+   "laminar_slit_Lpm_per_junction": 1183.7970246639293,
+   "used_Lpm_per_junction": 8.377677575871093,
+   "used_Lpm_per_chamber": 33.51071030348437,
+   "mult_per_junction": 1,
+   "note": ""
+  },
+  {
+   "id": "D_gax20um",
+   "desc": "D：corner↔apex 軸端接口 軸向隙 0.02 mm × 外露徑向 1.53（槽口 79.37→殼 80.90），切向流長 1.9",
+   "section_mm": [
+    0.02,
+    1.53
+   ],
+   "area_mm2": 0.030600000000000002,
+   "length_mm": 1.9,
+   "duct_Lpm_per_junction": 1.621365733453726,
+   "laminar_slit_Lpm_per_junction": 3.0851884240702248,
+   "used_Lpm_per_junction": 1.621365733453726,
+   "used_Lpm_per_chamber": 6.485462933814904,
+   "mult_per_junction": 1,
+   "note": ""
+  },
+  {
+   "id": "D_gax50um",
+   "desc": "D：corner↔apex 軸端接口 軸向隙 0.05 mm × 外露徑向 1.53（槽口 79.37→殼 80.90），切向流長 1.9",
+   "section_mm": [
+    0.05,
+    1.53
+   ],
+   "area_mm2": 0.07650000000000001,
+   "length_mm": 1.9,
+   "duct_Lpm_per_junction": 4.360785862255185,
+   "laminar_slit_Lpm_per_junction": 48.206069126097255,
+   "used_Lpm_per_junction": 4.360785862255185,
+   "used_Lpm_per_chamber": 17.44314344902074,
+   "mult_per_junction": 1,
+   "note": ""
+  },
+  {
+   "id": "D_gax100um",
+   "desc": "D：corner↔apex 軸端接口 軸向隙 0.1 mm × 外露徑向 1.53（槽口 79.37→殼 80.90），切向流長 1.9",
+   "section_mm": [
+    0.1,
+    1.53
+   ],
+   "area_mm2": 0.15300000000000002,
+   "length_mm": 1.9,
+   "duct_Lpm_per_junction": 8.92000789375754,
+   "laminar_slit_Lpm_per_junction": 385.64855300877804,
+   "used_Lpm_per_junction": 8.92000789375754,
+   "used_Lpm_per_chamber": 35.68003157503016,
+   "mult_per_junction": 1,
+   "note": ""
+  },
+  {
+   "id": "D_gax200um",
+   "desc": "D：corner↔apex 軸端接口 軸向隙 0.2 mm × 外露徑向 1.53（槽口 79.37→殼 80.90），切向流長 1.9",
+   "section_mm": [
+    0.2,
+    1.53
+   ],
+   "area_mm2": 0.30600000000000005,
+   "length_mm": 1.9,
+   "duct_Lpm_per_junction": 18.01912929093642,
+   "laminar_slit_Lpm_per_junction": 3085.1884240702243,
+   "used_Lpm_per_junction": 18.01912929093642,
+   "used_Lpm_per_chamber": 72.07651716374568,
+   "mult_per_junction": 1,
+   "note": ""
+  },
+  {
+   "id": "B_prev",
+   "desc": "B（前序口徑）：側密封端↔corner 0.15 × 側密封厚 0.9，流長 0.9",
+   "section_mm": [
+    0.15,
+    0.9
+   ],
+   "area_mm2": 0.135,
+   "length_mm": 0.9,
+   "duct_Lpm_per_junction": 7.96932491549929,
+   "laminar_slit_Lpm_per_junction": 1616.32114128679,
+   "used_Lpm_per_junction": 7.96932491549929,
+   "used_Lpm_per_chamber": 31.87729966199716,
+   "mult_per_junction": 1,
+   "note": "前序 orifice Cd0.6-0.8：5.7-7.6/交接"
+  },
+  {
+   "id": "B_prev_x2",
+   "desc": "B 前序口徑 ×2（每個 corner 兩條側密封端）",
+   "section_mm": [
+    0.15,
+    0.9
+   ],
+   "area_mm2": 0.135,
+   "length_mm": 0.9,
+   "duct_Lpm_per_junction": 7.96932491549929,
+   "laminar_slit_Lpm_per_junction": 1616.32114128679,
+   "used_Lpm_per_junction": 15.93864983099858,
+   "used_Lpm_per_chamber": 63.75459932399432,
+   "mult_per_junction": 2,
+   "note": ""
+  },
+  {
+   "id": "B_film",
+   "desc": "B（側隙膜）：0.15 × 側隙 0.12（轉子面↔側板），流長＝側密封厚 0.9",
+   "section_mm": [
+    0.15,
+    0.12
+   ],
+   "area_mm2": 0.018,
+   "length_mm": 0.9,
+   "duct_Lpm_per_junction": 1.0546307873536147,
+   "laminar_slit_Lpm_per_junction": 137.9260707231394,
+   "used_Lpm_per_junction": 1.0546307873536147,
+   "used_Lpm_per_chamber": 4.218523149414459,
+   "mult_per_junction": 1,
+   "note": ""
+  },
+  {
+   "id": "B_groove",
+   "desc": "B（端頭槽內）：0.15 × 側密封入槽高 2.2（若側密封未軸向貼側板）",
+   "section_mm": [
+    0.15,
+    2.2
+   ],
+   "area_mm2": 0.33,
+   "length_mm": 0.9,
+   "duct_Lpm_per_junction": 19.492704890929403,
+   "laminar_slit_Lpm_per_junction": 3951.007234256597,
+   "used_Lpm_per_junction": 19.492704890929403,
+   "used_Lpm_per_chamber": 77.97081956371761,
+   "mult_per_junction": 1,
+   "note": ""
+  },
+  {
+   "id": "C_slot_sides",
+   "desc": "C：corner 兩側↔apex 槽壁 0.05 × 軸向（意圖端帶）0.65，徑向流長＝corner 徑向長 5.7",
+   "section_mm": [
+    0.05,
+    0.65
+   ],
+   "area_mm2": 0.0325,
+   "length_mm": 5.693999999999988,
+   "duct_Lpm_per_junction": 1.7171032518473603,
+   "laminar_slit_Lpm_per_junction": 6.8337609558886925,
+   "used_Lpm_per_junction": 3.4342065036947207,
+   "used_Lpm_per_chamber": 13.736826014778883,
+   "mult_per_junction": 2,
+   "note": ""
+  },
+  {
+   "id": "C_seat_radial",
+   "desc": "C'：corner 座（孔）徑向隙 0.03，繞 corner 外露弧（假設弧長 4 mm） × 軸向？以座配合面軸向長 0.77",
+   "section_mm": [
+    0.03,
+    4.0
+   ],
+   "area_mm2": 0.12,
+   "length_mm": 0.77,
+   "duct_Lpm_per_junction": 6.909610231797815,
+   "laminar_slit_Lpm_per_junction": 67.17178768984061,
+   "used_Lpm_per_junction": 6.909610231797815,
+   "used_Lpm_per_chamber": 27.63844092719126,
+   "mult_per_junction": 1,
+   "note": ""
+  }
+ ]
+}

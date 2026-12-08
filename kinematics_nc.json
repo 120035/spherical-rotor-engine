@@ -1,0 +1,47 @@
+{
+  "metadata": {
+    "title": "Kinematics / nc \u2014 Okabe vs Wankel",
+    "generated": "2026-12-08",
+    "timezone": "Asia/Hong_Kong",
+    "status": "analytical_motion_study"
+  },
+  "conclusion": {
+    "okabe_n3_firings_per_principal_shaft_rev_per_rotor": 2.0000000000000004,
+    "confidence": "medium",
+    "recommended_interim_power_convention": "Keep Wankel-geometric /60 (1 fire/rev/rotor) as conservative lower bound until port CAD confirms 2.",
+    "if_2fire_confirmed_formula": "P[kW]=BMEP[MPa]*Vd_geom[L]*rpm/30"
+  },
+  "okabe": {
+    "patent": "https://patents.google.com/patent/US4877379",
+    "omega_omega_prime": "1:(1-1/n) \u2192 n=3 \u2192 1:(2/3)",
+    "principal_over_spin": 1.4999999999999998,
+    "motion_study": {
+      "samples": 7200,
+      "minima_per_chamber": [
+        1,
+        0,
+        1
+      ],
+      "sum_minima": 2
+    }
+  },
+  "wankel": {
+    "eccentric_over_rotor": 3.0,
+    "firings_per_eccentric_rev_per_rotor": 1.0,
+    "motion_study_3_ecc_revs": {
+      "eccentric_revs": 3,
+      "minima_per_chamber": [
+        0,
+        1,
+        1
+      ],
+      "sum_minima": 2,
+      "firings_per_eccentric_rev_implied": 0.6666666666666666
+    }
+  },
+  "github_read_only": [
+    "https://github.com/DDeGonge/AirWankelEngine",
+    "https://github.com/ClaytonMain/spherical-trochoids",
+    "https://github.com/PouyanJay/mechanica"
+  ]
+}

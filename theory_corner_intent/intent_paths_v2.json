@@ -1,0 +1,205 @@
+{
+ "title": "Corner 意圖幾何 v2（可造機／可詢價封口）",
+ "generated_local": "2026-12-08 HKT",
+ "authorized_by": "pt415u",
+ "gates_unchanged": {
+  "must_Lpm": 54.0,
+  "target_1pct_Lpm": 18.0,
+  "fmep_MPa_at_6k": 0.25
+ },
+ "intent_geometry": {
+  "corner_radial_outer_x_mm": 80.85,
+  "housing_x_mm": 80.9,
+  "cold_radial_gap_mm": 0.05000000000001137,
+  "axial_end_band_fill_mm": 0.65,
+  "D_corner_apex_axial_mm": 0.025,
+  "D_range_mm": [
+   0.02,
+   0.03
+  ],
+  "B_side_seal_end_to_corner_mm": 0.15,
+  "B_axial_height_adopted_mm": 0.12,
+  "B_section_adopted_mm": [
+   0.15,
+   0.12
+  ],
+  "B_rejected_prev_mm": [
+   0.15,
+   0.9
+  ],
+  "B_adoption_reason": "側密封厚 0.9 係槽切向厚度，唔係軸向通道高；冷拖軸系設計轉子面↔側板側隙 0.12；側密封軸向彈簧貼板後，端頭↔corner 剩餘開口高度＝側隙膜 0.12。",
+  "side_seal_extension_approx_mm": 2.45,
+  "apex_cold_radial_clearance_mm": 0.22,
+  "rotor_corner_seat": "cut seat = corner envelope + radial float travel ≥0.20 + fit 0.02–0.04; removes overlaps"
+ },
+ "float_and_spring_spec": {
+  "problem": "hot radial closure 0.166 mm > cold gap 0.05 → rigid corner hard-locks",
+  "radial_float": {
+   "travel_min_mm": 0.2,
+   "spring_direction": "radially_outward_toward_housing",
+   "extended_outer_r_mm": 80.85,
+   "housing_r_mm": 80.9,
+   "cold_geometric_gap_mm": 0.05000000000001137,
+   "hot_relative_closure_mm": 0.166,
+   "seat_radial_fit_loose_mm": [
+    0.02,
+    0.04
+   ],
+   "note": "seat allows ≥0.20 mm retract under thermal growth while cold spring holds outer face at 80.85"
+  },
+  "axial_spring": {
+   "stroke_min_mm": 0.15,
+   "cold_protrusion_past_rotor_face_mm": 0.05,
+   "side_film_rotor_to_plate_mm": 0.12,
+   "spring_direction": "axially_outward_toward_side_plate",
+   "interference_if_rigid_protrusion_0.2": 0.08,
+   "note": "match side-seal land (0.05 protrusion); stroke ≥0.15 avoids hard lock vs 0.12 side film"
+  }
+ },
+ "paths": {
+  "A_contact_5um": {
+   "section_mm": [
+    0.005,
+    0.65
+   ],
+   "L_mm": 2.8,
+   "Lpm_per_j": 0.0139,
+   "Lpm_per_ch": 0.0556
+  },
+  "A_contact_10um": {
+   "section_mm": [
+    0.01,
+    0.65
+   ],
+   "L_mm": 2.8,
+   "Lpm_per_j": 0.1112,
+   "Lpm_per_ch": 0.4447
+  },
+  "A_rigid_cold_0.05": {
+   "section_mm": [
+    0.05,
+    0.65
+   ],
+   "L_mm": 2.8,
+   "Lpm_per_j": 1.8143,
+   "Lpm_per_ch": 7.2573
+  },
+  "A_rigid_cold_0.22": {
+   "section_mm": [
+    0.22,
+    0.65
+   ],
+   "L_mm": 2.8,
+   "Lpm_per_j": 8.3777,
+   "Lpm_per_ch": 33.5107
+  },
+  "D_0.02": {
+   "section_mm": [
+    0.02,
+    1.53
+   ],
+   "L_mm": 1.9,
+   "Lpm_per_j": 1.6214,
+   "Lpm_per_ch": 6.4855
+  },
+  "D_0.025": {
+   "section_mm": [
+    0.025,
+    1.53
+   ],
+   "L_mm": 1.9,
+   "Lpm_per_j": 2.0771,
+   "Lpm_per_ch": 8.3085
+  },
+  "D_0.03": {
+   "section_mm": [
+    0.03,
+    1.53
+   ],
+   "L_mm": 1.9,
+   "Lpm_per_j": 2.5337,
+   "Lpm_per_ch": 10.1348
+  },
+  "D_0.05": {
+   "section_mm": [
+    0.05,
+    1.53
+   ],
+   "L_mm": 1.9,
+   "Lpm_per_j": 4.3608,
+   "Lpm_per_ch": 17.4431
+  },
+  "B_adopted_side_film": {
+   "section_mm": [
+    0.15,
+    0.12
+   ],
+   "L_mm": 0.9,
+   "Lpm_per_j": 1.0546,
+   "Lpm_per_ch": 4.2185,
+   "note": "adopted: side-film axial height 0.12"
+  },
+  "B_rejected_prev_0.15x0.9": {
+   "section_mm": [
+    0.15,
+    0.9
+   ],
+   "L_mm": 0.9,
+   "Lpm_per_j": 7.9693,
+   "Lpm_per_ch": 31.8773,
+   "note": "rejected misread of seal thickness as axial height"
+  }
+ },
+ "combinations_per_chamber_Lpm": {
+  "optimistic": {
+   "parts": {
+    "A": "A_contact_10um",
+    "D": "D_0.02",
+    "B": "B_adopted_side_film"
+   },
+   "Lpm_per_ch": 11.15,
+   "note": "radial float → contact film 5–10 μm; D at 0.02",
+   "pass_must_54": true,
+   "pass_target_18": true
+  },
+  "nominal": {
+   "parts": {
+    "A": "A_rigid_cold_0.05",
+    "D": "D_0.025",
+    "B": "B_adopted_side_film"
+   },
+   "Lpm_per_ch": 19.78,
+   "note": "cold geometric A' 0.05 with float spring to shell; D mid 0.025",
+   "pass_must_54": true,
+   "pass_target_18": false
+  },
+  "conservative": {
+   "parts": {
+    "A": "A_rigid_cold_0.05",
+    "D": "D_0.03",
+    "B": "B_adopted_side_film"
+   },
+   "Lpm_per_ch": 21.61,
+   "note": "D at upper 0.03; still side-film B",
+   "pass_must_54": true,
+   "pass_target_18": false
+  },
+  "no_float_rigid_0.22": {
+   "parts": {
+    "A": "A_rigid_cold_0.22",
+    "D": "D_0.025",
+    "B": "B_adopted_side_film"
+   },
+   "Lpm_per_ch": 46.04,
+   "note": "if no radial float (leave 0.22 cold) — fails target; shows why float is required",
+   "pass_must_54": true,
+   "pass_target_18": false
+  }
+ },
+ "verdict": "名義 ≈19.78 L/min／腔 → 過 ≤54；樂觀 ≈11.15 → 過 ≤18；條件：徑向浮動＋D=0.02–0.03＋B 側隙膜。",
+ "not_done": [
+  "RFQ",
+  "order",
+  "cold_drag_test"
+ ]
+}

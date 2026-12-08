@@ -1,0 +1,553 @@
+{
+  "metadata": {
+    "title": "Next-gen rotary / positive-displacement engine — first-principles iteration v0.2",
+    "generated": "2026-12-08",
+    "timezone": "Asia/Hong_Kong",
+    "status": "conceptual_estimation",
+    "framing": "Spherical precessing rotor is one candidate morphology, not a locked requirement. Geometry chosen by physics constraints.",
+    "prior_power_check": "power_check.json",
+    "prior_concept_files": [
+      "spherical_rotor_engine_data.json",
+      "spherical_rotor_engine_data_summary.md"
+    ]
+  },
+  "first_principles": [
+    {
+      "id": "thermo",
+      "axis": "Thermodynamic cycle / compression ratio",
+      "assumptions": [
+        "Useful work scales with indicated mean effective pressure and displacement rate",
+        "CR target must respect knock, seal leakage, and chamber shape quench",
+        "Rotary long thin chambers historically hurt thermal efficiency vs compact chambers"
+      ],
+      "metrics": [
+        "CR",
+        "BMEP",
+        "indicated thermal efficiency",
+        "SFC g/kWh (when available)"
+      ],
+      "notes": "LiquidPiston HEHC targets high CR + constant-volume + over-expansion; classic Wankel often stuck ~9-10 CR NA."
+    },
+    {
+      "id": "sealing",
+      "axis": "Seal leakage / tip and side seals",
+      "assumptions": [
+        "Leakage power loss ~ f(gap, pressure delta, seal length, sliding speed)",
+        "Moving apex seals on long trochoid path dominate wear & oil use in classic Wankel",
+        "Stationary seals (LiquidPiston X) reduce blow-by path mobility"
+      ],
+      "metrics": [
+        "blow-by mass fraction",
+        "seal tip load MPa",
+        "sliding distance per cycle",
+        "oil consumption"
+      ],
+      "notes": "CMC/SiC tip seals + SiC/CMC housing plates (US11613995, US12104550) improve wear/temp; geometry that shortens seal length or makes seals stationary is first-order."
+    },
+    {
+      "id": "thermal",
+      "axis": "Heat management",
+      "assumptions": [
+        "Rotor heat rejection path is the classic rotary bottleneck",
+        "Charge cooling of rotor trades volumetric efficiency / knock margin",
+        "SPARCS-style pressurized recirculating blow-by cooling can raise heat flux without heating intake charge"
+      ],
+      "metrics": [
+        "rotor surface T",
+        "housing hot-arc delta-T",
+        "oil film T",
+        "heat split to coolant/exhaust"
+      ],
+      "notes": "AIE SPARCS: sealed core, shaft-driven fan, external or compact HX. Prefer after-usefulness gas cooling over intake-charge cooling for power density."
+    },
+    {
+      "id": "friction_inertia",
+      "axis": "Friction and inertia",
+      "assumptions": [
+        "Seal friction ~ normal load * mu * sliding speed * seal length",
+        "3D precessing masses create gyroscopic / bearing loads that scale with omega^2 and theta",
+        "Fewer reciprocating parts helps NVH but complex bearings can erase the gain"
+      ],
+      "metrics": [
+        "FMEP",
+        "bearing load",
+        "polar inertia",
+        "parasitic power"
+      ],
+      "notes": "theta<=15 deg recommendation in prior spherical concept is a stress/inertia control, not sacred geometry."
+    },
+    {
+      "id": "balance_pto",
+      "axis": "Balance and power takeoff",
+      "assumptions": [
+        "Useful shaft torque requires converting chamber volume change into pure rotation about a fixed axis",
+        "Precession → eccentric disc / spherical spline adds joints, backlash, and seal of lubricant path",
+        "Angular velocity ratio must be fixed before claiming fires per shaft rev"
+      ],
+      "metrics": [
+        "fires per shaft revolution",
+        "nc in P=BMEP*Vd*N/nc",
+        "unbalanced couple",
+        "PTO efficiency"
+      ],
+      "notes": "Okabe US4877379: omega:omega' = 1:(1-1/n); for n=3 → 1:(2/3) ≡ 3:2 form. Classic Wankel eccentric:rotor = 3:1. These are not interchangeable."
+    },
+    {
+      "id": "manufacturing",
+      "axis": "Manufacturability / TRL",
+      "assumptions": [
+        "2D trochoid + extrusion-like rotor (Wankel, LiquidPiston) is vastly easier than spherical peritrochoid machining",
+        "AM helps cooling channels and conformal jackets but not tip-seal surface finish alone",
+        "TRL of concept << running alpha prototypes"
+      ],
+      "metrics": [
+        "part count",
+        "critical surface count",
+        "tolerance class",
+        "TRL"
+      ],
+      "notes": "LiquidPiston emphasizes 2D manufacturing; spherical Okabe path is TRL~1-2 paper/CAD unless proven hardware found."
+    },
+    {
+      "id": "emissions_fuel",
+      "axis": "Emissions / fuel flexibility",
+      "assumptions": [
+        "Incomplete burn + oil consumption drive HC/PM on classic rotaries",
+        "Heavy-fuel CI capability is a strong differentiator for UAV/genset (LiquidPiston claim)",
+        "Hydrogen needs tighter sealing and different quench management"
+      ],
+      "metrics": [
+        "HC/NOx/PM",
+        "oil use",
+        "multi-fuel operable set"
+      ],
+      "notes": "Data insufficient for quantitative emissions of spherical concept; treat as open."
+    }
+  ],
+  "morphology_candidates": [
+    {
+      "id": "spherical_precessing",
+      "name": "Spherical precessing conical rotor (Okabe-class)",
+      "geometry": "Spherical casing + multi-apex conical/pyramidal rotor; 3D peritrochoid locus",
+      "prior_art": "US4877379A (Okabe 1989); EP0251208; JPS63259101",
+      "pros": [
+        "True 3D volume change",
+        "Potentially compact S/V",
+        "Differentiated vs 2D Wankel"
+      ],
+      "cons": [
+        "Hard machining",
+        "Complex PTO from precession",
+        "Seal lines on compound surfaces",
+        "Firing/nc undefined publicly"
+      ],
+      "trl": "1-2 (patent expired; no known production)",
+      "keep_as": "candidate — not locked"
+    },
+    {
+      "id": "classic_wankel",
+      "name": "Classic 2D Wankel (epitrochoid)",
+      "geometry": "2-lobe epitrochoid housing; 3-apex rotor; eccentric shaft 3:1",
+      "prior_art": "Mazda RENESIS; AIE aviation rotaries",
+      "pros": [
+        "Known kinematics",
+        "Production heritage",
+        "SPARCS cooling available",
+        "Ceramic apex seals mature-ish"
+      ],
+      "cons": [
+        "Elongated chamber",
+        "Moving tip seals",
+        "Oil/emissions reputation",
+        "BMEP NA ~1 MPa class"
+      ],
+      "trl": "8-9 production / 6-7 modern UAV variants",
+      "keep_as": "baseline comparator + parts/cooling lessons"
+    },
+    {
+      "id": "liquidpiston_x",
+      "name": "LiquidPiston X-engine (inverted Wankel)",
+      "geometry": "Trochoidal 'peanut' rotor in 3-lobed housing; stationary combustion chambers; stationary apex seals",
+      "prior_art": "LiquidPiston patents; XTS-210 alpha; HEHC cycle",
+      "pros": [
+        "Stationary seals",
+        "2D manufacturable",
+        "High power density claims vs diesel",
+        "Heavy-fuel path",
+        "Running TRL~6 alphas"
+      ],
+      "cons": [
+        "IP dense",
+        "Still developing maturity SFC",
+        "Different cycle assumptions"
+      ],
+      "trl": "4-6 (XTS-210 TRL6 claimed in SEC Reg A FY2025)",
+      "keep_as": "strong architecture to learn from / compete against"
+    },
+    {
+      "id": "nutating_disk",
+      "name": "Nutating disk",
+      "geometry": "Wobbling disk on Z-shaft; overlapping compression/expansion zones",
+      "prior_art": "NASA/academic nutating-disk literature",
+      "pros": [
+        "Continuous torque potential",
+        "No classic apex seal path"
+      ],
+      "cons": [
+        "Sealing of nutating interfaces hard",
+        "Limited commercial TRL"
+      ],
+      "trl": "2-3",
+      "keep_as": "watchlist"
+    },
+    {
+      "id": "quasiturbine",
+      "name": "Quasiturbine",
+      "geometry": "Articulated 4-sided rotor in oval housing",
+      "prior_art": "Quasiturbine / Saint-Hilaire public materials",
+      "pros": [
+        "Multiple power strokes per rev",
+        "Continuous torque narrative"
+      ],
+      "cons": [
+        "Joint complexity",
+        "Limited independent validation"
+      ],
+      "trl": "2-3",
+      "keep_as": "watchlist"
+    },
+    {
+      "id": "ball_spherical_other",
+      "name": "Hüttlin / Wolfhart-class spherical ball engines",
+      "geometry": "Spherical pistons or inclined coaxial spheres forming chambers",
+      "prior_art": "Hüttlin Kugelmotor; Wolfhart ball-piston descriptions; related WO patents",
+      "pros": [
+        "Alternative spherical packaging",
+        "Some prototype narratives"
+      ],
+      "cons": [
+        "Different sealing paradigm",
+        "Not Okabe-equivalent",
+        "Sparse independent data"
+      ],
+      "trl": "2-4 (prototype claims vary)",
+      "keep_as": "watchlist — proves 'sphere' ≠ one mechanism"
+    },
+    {
+      "id": "hybrid_axial_radial",
+      "name": "Hybrid axial / radial / toroidal volumetric",
+      "geometry": "Toroidal pistons or axial cam / barrel hybrids",
+      "prior_art": "Various toroidal and axial concepts (high variance)",
+      "pros": [
+        "May avoid tip-seal epitrochoid path"
+      ],
+      "cons": [
+        "Often vaporware; validation scarce"
+      ],
+      "trl": "1-3",
+      "keep_as": "only if sealing + manufacturing score better in matrix"
+    }
+  ],
+  "differentiation_table": [
+    {
+      "family": "Spherical precessing (our prior concept)",
+      "geometry": "3D spherical peritrochoid / conical rotor",
+      "seals": "Moving apexes on compound surface (CMC proposed)",
+      "cooling": "SPARCS-like + TBC + AM jackets (proposed)",
+      "power_density_target": "Claimed 210-260 kW/L geometric; credible ~90-124 kW/L equivalent per power_check",
+      "trl": "1-2"
+    },
+    {
+      "family": "Mazda RENESIS",
+      "geometry": "2D epitrochoid",
+      "seals": "Moving apex + side seals",
+      "cooling": "Water housing; oil/air rotor heritage",
+      "power_density_target": "~141 kW/L geometric; ~70 kW/L equivalent (184 kW / 1.308 L geom)",
+      "trl": "9 (production)"
+    },
+    {
+      "family": "AIE modern Wankel + SPARCS",
+      "geometry": "2D epitrochoid aviation",
+      "seals": "Ceramic apex seals + coatings",
+      "cooling": "SPARCS / Compact SPARCS",
+      "power_density_target": "Application-specific UAV class (not car kW/L)",
+      "trl": "6-7 flight/UAV"
+    },
+    {
+      "family": "LiquidPiston XTS-210",
+      "geometry": "Inverted trochoid X",
+      "seals": "Stationary apex seals",
+      "cooling": "Liquid-cooled 2-stroke SC",
+      "power_density_target": "~92 kW/L on 210 cc; 19.3 kW @6500; 21.2 kg alpha",
+      "trl": "6 (claimed)"
+    },
+    {
+      "family": "Czinger 21C V8 (ICE density bar)",
+      "geometry": "Piston V8",
+      "seals": "Rings",
+      "cooling": "Liquid",
+      "power_density_target": "~245 kW/L (2.88 L, ~950 hp ICE class)",
+      "trl": "8-9 product"
+    }
+  ],
+  "credible_parameter_envelope": {
+    "note": "Conceptual only; from power_check + literature benchmarks. Not validated hardware.",
+    "displacement_definition": "Must state geometric vs equivalent before quoting kW/L",
+    "spherical_dual_rotor_if_kept": {
+      "Vd_geometric_L": [
+        1.7,
+        1.8
+      ],
+      "BMEP_MPa_na_aspirational": [
+        1.0,
+        1.2
+      ],
+      "rpm": [
+        9000,
+        10500
+      ],
+      "P_nc1_geometric_kW": [
+        326,
+        378
+      ],
+      "P_nc2_equivalent_kW": [
+        163,
+        189
+      ],
+      "claimed_file_power_kW_do_not_use_as_baseline": [
+        360,
+        420
+      ],
+      "mass_kg_aspirational": [
+        45,
+        55
+      ],
+      "kW_per_L_equivalent_formula": [
+        90,
+        111
+      ],
+      "kW_per_kg_formula_nc1": [
+        5.9,
+        8.4
+      ]
+    },
+    "near_term_program_target_suggestion": {
+      "focus": "UAV / hybrid genset 15-40 kW class first (match LiquidPiston scale), not 300+ kW car engine",
+      "why": "Sealing/cooling/TRL risk lower; market tolerates rotary; validates cycle before scaling r^3"
+    }
+  },
+  "iterations": [
+    {
+      "id": "I1",
+      "priority": 1,
+      "title": "Lock firing count / nc / angular-velocity definition before any power claim",
+      "why_first_principles": "P = BMEP·Vd·N/nc is meaningless until nc and Vd convention are fixed; Okabe 3:2 ≠ Wankel 3:1",
+      "expected_gain": "Removes 2× ambiguity between 163-189 vs 326-378 kW bands",
+      "risk": "May force downward revision of marketing numbers",
+      "next_validation": [
+        "Re-derive Okabe kinematics from US4877379 claims",
+        "CAD motion study: chamber volume vs shaft angle",
+        "Document fires per shaft rev"
+      ]
+    },
+    {
+      "id": "I2",
+      "priority": 2,
+      "title": "Morphology downselect matrix — do not lock sphere",
+      "why_first_principles": "Geometry is a free variable; optimize under seal length, heat path, manufacturability, PTO simplicity",
+      "expected_gain": "Avoid years of CAD on a dead-end 3D surface if inverted-X or improved 2D wins",
+      "risk": "Analysis paralysis; IP overlap with LiquidPiston if X-like chosen",
+      "next_validation": [
+        "Score card: seal sliding distance, part count, machineability, IP clearance",
+        "Parallel sketch CAD of top 2 morphologies",
+        "Kill criteria written before week 2"
+      ]
+    },
+    {
+      "id": "I3",
+      "priority": 3,
+      "title": "Prefer stationary (or short-path) seals over long moving tip seals",
+      "why_first_principles": "Leakage and wear scale with seal travel under ΔP; LiquidPiston’s stationary apex seals attack Wankel’s core failure mode",
+      "expected_gain": "Durability, oil use, HC; possible higher CR",
+      "risk": "Forces architecture toward X-like or novel housing lobes; IP",
+      "next_validation": [
+        "Literature: LP seal patents",
+        "If spherical kept: minimize apex arc length vs θ",
+        "FEA contact + blow-by 0D model"
+      ]
+    },
+    {
+      "id": "I4",
+      "priority": 4,
+      "title": "Cooling: SPARCS-class closed rotor cooling + TBC; avoid charge-cooling rotor",
+      "why_first_principles": "Rotor heat must leave without heating intake charge (volumetric density / knock)",
+      "expected_gain": "Higher sustainable BMEP and seal life",
+      "risk": "SPARCS IP (AIE); packaging of HX",
+      "next_validation": [
+        "Map AIE SPARCS patents vs freedom-to-operate",
+        "Thermal network model rotor→HX",
+        "TBC YSZ coverage plan on hot faces"
+      ]
+    },
+    {
+      "id": "I5",
+      "priority": 5,
+      "title": "Materials: SiC / CMC for running surfaces AND seals; design allowables not brochure peaks",
+      "why_first_principles": "Seal life limited by hardness, CTE mismatch, toughness; US11613995/US12104550 show SiC plates + CMC cores for side plates",
+      "expected_gain": "Higher rpm / temp margin vs cast iron tips",
+      "risk": "Cost, brittleness, joining to Al housing",
+      "next_validation": [
+        "Material allowables table with SF 2-3",
+        "CTE stack Al-SiC joint",
+        "Vendor survey SiC/SiC tips"
+      ]
+    },
+    {
+      "id": "I6",
+      "priority": 6,
+      "title": "Simplify PTO: favor pure-rotation eccentric architectures over precession converters when possible",
+      "why_first_principles": "Every joint from precession→shaft adds loss, backlash, oil sealing, failure modes",
+      "expected_gain": "Higher mechanical efficiency, easier balancing",
+      "risk": "Abandons unique Okabe 3D claim if pure 2D chosen",
+      "next_validation": [
+        "Compare PTO loss budget: spherical spline vs eccentric shaft",
+        "NVH estimate dual-rotor 180° phase"
+      ]
+    },
+    {
+      "id": "I7",
+      "priority": 7,
+      "title": "Combustion: compact / preferably stationary chamber + dual ignition; CR 8-11 SI or higher for CI path",
+      "why_first_principles": "Flame travel and quench dominate incomplete burn; stationary chamber enables DI/CI like LP",
+      "expected_gain": "Efficiency and multi-fuel",
+      "risk": "Hotspots; packaging injectors on spherical housing harder",
+      "next_validation": [
+        "Chamber volume/history plot",
+        "0D Wiebe burn + quench model",
+        "Decide SI UAV vs heavy-fuel track"
+      ]
+    },
+    {
+      "id": "I8",
+      "priority": 8,
+      "title": "Retarget first hardware to 15-40 kW hybrid/UAV class; publish credible envelope only",
+      "why_first_principles": "Scale laws: sealing and cooling dominate before r^3 power fantasies; market pull exists at small power",
+      "expected_gain": "Faster learning loop; comparable to XTS-210 class",
+      "risk": "Less 'headline kW'; needs discipline on messaging",
+      "next_validation": [
+        "Spec sheet draft with power_check bands only",
+        "Mass breakdown bottoms-up",
+        "Benchmark vs XTS-210 and AIE 40ACS class"
+      ]
+    }
+  ],
+  "github_research": {
+    "action_taken": "Search only; no repo created, forked, or pushed",
+    "recommendation_for_ching": {
+      "should_publish_now": false,
+      "suggested_visibility_if_later": "private first",
+      "why": "Concept still TRL1-2; public disclosure can burn novelty for patents and invite copy without validation. GitHub public ≠ required for research; private repos exist on GitHub; GitHub is not the only git host.",
+      "what_could_be_public_later": [
+        "Generic epitrochoid / volume kinematics tooling (no novel claims)",
+        "Power-check notebooks with sourced benchmarks",
+        "Educational Wankel visualizers"
+      ],
+      "what_should_stay_private": [
+        "Novel seal/cooling geometry",
+        "CAD of preferred morphology",
+        "Performance targets tied to invention"
+      ]
+    },
+    "useful_public_repos": [
+      {
+        "url": "https://github.com/PouyanJay/mechanica",
+        "stars": 7,
+        "why": "Browser parametric engines including Wankel with epitrochoid + 3:1 kinematics — good teaching/reference"
+      },
+      {
+        "url": "https://github.com/octronic-uk/rotary-tools",
+        "stars": 2,
+        "why": "Python tools from Wankel design attempts"
+      },
+      {
+        "url": "https://github.com/arpieb/Wankel-SW92",
+        "stars": 2,
+        "why": "SolidWorks SW92 Wankel models (archived)"
+      },
+      {
+        "url": "https://github.com/chris-greening/spyrograph",
+        "stars": 31,
+        "why": "Epitrochoid/hypotrochoid math visualization library"
+      },
+      {
+        "url": "https://github.com/ClaytonMain/spherical-trochoids",
+        "stars": 2,
+        "why": "Spherical trochoid visualization — relevant if 3D locus kept"
+      },
+      {
+        "url": "https://github.com/DDeGonge/AirWankelEngine",
+        "stars": 10,
+        "why": "Experimental air Wankel C++ project"
+      },
+      {
+        "url": "https://github.com/sourcekatsudon/ths2-game",
+        "stars": null,
+        "why": "Contains rotaryGeometry.ts with Wankel e/R/apex parameters (code search hit)"
+      }
+    ]
+  },
+  "external_sources": [
+    {
+      "id": "okabe",
+      "url": "https://patents.google.com/patent/US4877379",
+      "note": "Spherical precessing rotary mechanism; ratio 1:(1-1/n)"
+    },
+    {
+      "id": "lp_how",
+      "url": "https://liquidpiston.com/how-it-works",
+      "note": "X-engine / HEHC overview"
+    },
+    {
+      "id": "lp_xts",
+      "url": "https://uploads-ssl.webflow.com/5f6086e9bbbabd41a20f2984/642709b419bb7aa6e960c736_LPI%20%20Brocher%2020230303.pdf",
+      "note": "XTS-210 brochure 19.3 kW / 210 cc / 21.2 kg"
+    },
+    {
+      "id": "lp_sec",
+      "url": "https://www.sec.gov/Archives/edgar/data/1446275/000168316826000460/liquidpiston_1k.htm",
+      "note": "Reg A FY2025 tech status / TRL claims"
+    },
+    {
+      "id": "aie_sparcs",
+      "url": "https://www.aieuk.com/sparcs/",
+      "note": "SPARCS rotor cooling"
+    },
+    {
+      "id": "sic_plate",
+      "url": "https://patents.google.com/patent/US11613995",
+      "note": "SiC side plates for rotary"
+    },
+    {
+      "id": "cmc_plate",
+      "url": "https://patents.google.com/patent/US12104550",
+      "note": "CMC core side plate"
+    },
+    {
+      "id": "czinger",
+      "url": "https://www.czinger.com/specs",
+      "note": "Density benchmark ~245 kW/L"
+    },
+    {
+      "id": "power_page",
+      "url": "https://cursor.com/canvas/store-3bed452e-50f3-4042-8c5c-418575221244/53a8d804-9f62-4baa-9d59-57360bbb3cd9",
+      "note": "Existing power comparison Page"
+    }
+  ],
+  "open_problems": [
+    "Spherical concept: fires per shaft revolution and correct nc still unconfirmed against a motion study",
+    "Whether 3D spherical morphology beats inverted-X or SPARCS-Wankel on seal+heat+make once scored honestly",
+    "Freedom-to-operate vs LiquidPiston / AIE patent thickets if adopting stationary seals or SPARCS-like cooling",
+    "Mass 45-55 kg for 1.7-1.8 L dual spherical remains aspirational without BOM",
+    "Emissions / SFC: no credible model yet for any non-baseline morphology"
+  ]
+}

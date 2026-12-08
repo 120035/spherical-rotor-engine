@@ -1,0 +1,83 @@
+{
+  "metadata": {
+    "title": "Curvature & seal-path geometry sketch (Riemann/surface theory -> engine)",
+    "generated": "2026-12-08",
+    "timezone": "Asia/Hong_Kong",
+    "status": "conceptual_estimation",
+    "note": "Planar trochoid math only; spherical case uses closed-form sphere facts. Not CAD, not CFD."
+  },
+  "inputs_mm": {
+    "R_generating": 105.0,
+    "e_eccentricity": 15.0,
+    "b_rotor_width": 80.0,
+    "K_trochoid_R_over_e": 7.0,
+    "sphere_radius": 120.0
+  },
+  "planar_trochoid_K_surface": 0.0,
+  "trochoid_profile": {
+    "perimeter_mm": 690.393377869943,
+    "enclosed_area_mm2": 36756.63404700057,
+    "area_check_formula_pi_(R^2+3e^2)": 36756.63404700058,
+    "perimeter_over_circle_of_same_area": 1.0158365103430873
+  },
+  "planar_curvature_of_profile": {
+    "kappa_min_per_mm": -0.008333333333333333,
+    "kappa_max_per_mm": 0.01147550302168084,
+    "waist_alpha_pi_2": {
+      "numeric": -0.008333333333333333,
+      "analytic_(R-9e)/(R-3e)^2": -0.008333333333333333
+    },
+    "lobe_tip_alpha_0": {
+      "numeric": 0.010666666666666666,
+      "analytic_(R+9e)/(R+3e)^2": 0.010666666666666666
+    },
+    "sign_change_inflection": true,
+    "concave_fraction_of_perimeter": 0.07954038124643861,
+    "waist_kappa_by_K_R_over_e": {
+      "6": -0.01904761904761905,
+      "7": -0.008333333333333333,
+      "8": -0.0030476190476190477,
+      "9": 0.0,
+      "10": 0.001943634596695821
+    },
+    "waist_flat_when": "K = R/e = 9 (kappa_waist = 0); K < 9 -> concave waist",
+    "comment": "Profile curvature variation -> apex-seal contact geometry changes around the housing; waist can be near-flat or concave for low K=R/e."
+  },
+  "apex_seal_sliding": {
+    "one_apex_path_length_per_eccentric_shaft_rev_mm": 210.14336396523257,
+    "perimeter_over_3": 230.13112595664768,
+    "ratio": 0.9131462034597596,
+    "apex_direction_check": {
+      "reverse_samples": 0,
+      "samples": 72000,
+      "transition_shaft_deg": []
+    },
+    "x_engine_note": "In the X inversion the trochoid is on the rotor and apex seals sit fixed in the housing; the same profile arc is traversed by the contact point along the rotor flank, so total relative sliding arc per shaft rev is comparable in order. Not a measured value."
+  },
+  "sphere_K_positive": {
+    "gaussian_curvature_per_mm2": 6.944444444444444e-05,
+    "gauss_bonnet_total_int_K_dA": 12.566370614359172,
+    "great_circle_circumference_mm": 753.9822368615503,
+    "straight_seal_mismatch_sagitta_mm": {
+      "seal_len_40mm": 1.6628122124489941,
+      "seal_len_80mm": 6.605166442231476
+    },
+    "comment": "Sphere has no straight lines: a seal straight in space cannot lie on it; seal must be curved in two planes or spherical-faced."
+  },
+  "surface_to_volume_same_volume": {
+    "basis": "equal enclosed volume; isoperimetric quotient A / (36*pi*V^2)^(1/3), 1.0 = sphere",
+    "sphere": 1.0,
+    "trochoid_prism_volume_mm3": 2940530.723760045,
+    "trochoid_prism_area_mm2": 128744.73832359657,
+    "equiv_sphere_radius_mm": 88.87488205222108,
+    "trochoid_prism_isoperimetric_quotient": 1.297064431362542,
+    "comment": "Whole-housing proxy only; real chamber at TDC is a thin crescent with much higher A/V. Do not use for heat-loss numbers."
+  },
+  "trochoid_polygon_chord_error_mm": {
+    "36": 0.9062933668364045,
+    "72": 0.22798991981181566,
+    "180": 0.036541972743699504,
+    "360": 0.009137765195996746,
+    "720": 0.002284583310330955
+  }
+}

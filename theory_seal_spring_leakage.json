@@ -1,0 +1,169 @@
+{
+ "title": "密封彈簧與洩漏帶理論",
+ "generated_local": "2026-12-08 HKT",
+ "authorized_by": "pt408u",
+ "status": "paper theory; no measurement, no CFD, no spring hardware",
+ "not_done": [
+  "RFQ letter",
+  "order",
+  "STEP re-export",
+  "change M2 gate numbers",
+  "patent spring/seal structures"
+ ],
+ "two_gaps": {
+  "geometric_bridge_cold_mm": 0.22,
+  "geometric_bridge_hot_mm": 0.0538,
+  "apex_protrusion_mm": 0.1,
+  "apex_spring_stroke_needed_mm": 0.12,
+  "side_rotor_to_plate_each_mm": 0.12,
+  "side_protrusion_mm": 0.05,
+  "side_spring_stroke_needed_mm": 0.07
+ },
+ "force_model": {
+  "equation": "N = F_s(x) + beta*dp*t_apex*L_apex + m*Omega^2*(e*cos(2*theta/3)+R/9) - mu_s*dp*h_apex*L_apex",
+  "apex_mass_g": 4.46,
+  "inertia_6k_N": {
+   "long_axis_outward": 36.3,
+   "waist_inward": -4.6,
+   "mean_outward": 15.8,
+   "shaft_angle_fraction_inward": 0.218
+  },
+  "excitation_Hz_6k": 66.7,
+  "gas_back_0p5MPa_beta1_N": 57.4,
+  "slot_friction_0p5MPa": {
+   "mu0.15_N": 24.5,
+   "mu0.2_N": 32.6
+  },
+  "min_spring_preload": [
+   {
+    "case": "static 0.5MPa, mu_s 0.15, beta 0",
+    "Fs_min_N": 24.5
+   },
+   {
+    "case": "static 0.5MPa, mu_s 0.20, beta 0",
+    "Fs_min_N": 32.6
+   },
+   {
+    "case": "static 0.5MPa, mu_s 0.15, beta 0.5",
+    "Fs_min_N": 0
+   },
+   {
+    "case": "cold drag 6k waist, dp 0",
+    "Fs_min_N": 4.6
+   },
+   {
+    "case": "cold drag 6k waist, dp 0.3, beta 0",
+    "Fs_min_N": 19.3
+   }
+  ]
+ },
+ "leak_model": {
+  "equation": "Q_std = n*w*h^3*(p1^2-p2^2)/(24*mu*L_eff*p2)",
+  "rounded_tip_Leq": "(3*pi/8)*sqrt(2*R'*h)",
+  "p1_abs_MPa": 0.601325,
+  "p2_abs_MPa": 0.101325,
+  "compressibility_factor": 3.467,
+  "mu_air_20C": 1.81e-05,
+  "n_apex_per_chamber": 2,
+  "flat_land_mm": 1.5,
+  "tip_radius_mm": 1.5,
+  "heff_upper_um": {
+   "old_incompressible_3apex_flat": {
+    "54": 14.8,
+    "18": 10.3
+   },
+   "compressible_3apex_flat": {
+    "54": 9.8,
+    "18": 6.8
+   },
+   "compressible_2apex_flat": {
+    "54": 11.2,
+    "18": 7.8
+   },
+   "compressible_2apex_rounded": {
+    "54": 5.2,
+    "18": 3.3
+   }
+  },
+  "after_corner_deduction_um": {
+   "gate54_flat": [
+    8.3,
+    9.9
+   ],
+   "gate54_rounded": [
+    3.6,
+    4.4
+   ],
+   "gate18": "mostly exceeded by corner junctions"
+  },
+  "inertia_caveat": "rounded tip h~5um: velocity ~0.53x laminar -> h limit may relax x1.2; flat h~11um x0.78 -> x1.1"
+ },
+ "corner_junction": {
+  "model": "choked orifice, ideal 70.7 L/min per mm2 std",
+  "per_chamber_4_junctions_Lpm_band": [
+   17,
+   32
+  ],
+  "areas_mm2": {
+   "series": 0.098,
+   "corner_side_0.15x0.9": 0.135,
+   "apex_end_0.65x0.22": 0.143
+  },
+  "assumption": true
+ },
+ "heff_mechanisms": {
+  "roughness_static_um": [
+   0.6,
+   3.0
+  ],
+  "martin_oil_film_40C_um": {
+   "N30": 12.4,
+   "N50": 7.4,
+   "N80": 4.6
+  },
+  "martin_oil_film_100C_um": {
+   "N30": 2.1
+  },
+  "capillary_pressure_MPa_h10um": 0.005
+ },
+ "spring_recommendation_assumed": {
+  "apex_preload_band_N": [
+   20,
+   40
+  ],
+  "nominal_N": 30,
+  "rate_prefer_N_per_mm_max": 50,
+  "preload_loss_over_0.12mm_stroke": {
+   "k10": 1.2,
+   "k20": 2.4,
+   "k50": 6.0
+  },
+  "natural_freq_Hz": {
+   "k10": 238,
+   "k50": 533
+  }
+ },
+ "spring_pocket_geometry": {
+  "apex_pocket_mm": 0.5,
+  "apex_stroke_mm": 0.12,
+  "side_pocket_mm": 0.25,
+  "side_stroke_mm": 0.07,
+  "comment": "geometric space sufficient; achieving 20-40 N preload with low rate within 0.5 mm height unconfirmed"
+ },
+ "fmep_apex_MPa_mu0.1": {
+  "Fs10": 0.0042,
+  "Fs30": 0.0075,
+  "Fs80": 0.0155,
+  "gate": 0.25
+ },
+ "m2_gates_unchanged": {
+  "static_leak_must_Lpm": 54,
+  "static_leak_target_Lpm": 18,
+  "fmep_MPa": 0.25,
+  "oil_g_per_h": 44
+ },
+ "next_theory_options": [
+  "corner junction 3D leak path geometry",
+  "simplified steady thermal resistance network"
+ ]
+}

@@ -1,0 +1,59 @@
+{
+ "title": "Corner 意圖幾何與洩漏重算",
+ "authorized_by": "pt413u",
+ "not_done": [
+  "RFQ",
+  "order",
+  "STEP re-export/change",
+  "M2 gate change"
+ ],
+ "intent_geometry": {
+  "corner_radial_outer_x_mm": 80.85,
+  "housing_x_mm": 80.9,
+  "cold_radial_gap_corner_housing_mm": 0.05,
+  "hot_radial_closure_mm": 0.166,
+  "radial_float_needed_mm": 0.17,
+  "axial_fill_apex_end_zone_mm": 0.65,
+  "corner_apex_axial_interface_target_mm": 0.05,
+  "corner_apex_axial_interface_suggested_mm": [
+   0.02,
+   0.03
+  ],
+  "side_seal_end_to_corner_mm": 0.15,
+  "side_seal_extension_mm": 2.45,
+  "rotor_corner_seat": "cut seat = corner envelope + fit 0.02-0.04 (assumed); removes overlaps 12.0/22.2 mm3"
+ },
+ "per_chamber_Lpm": {
+  "A_cad": 308,
+  "A_intent_contact_5um": 0.06,
+  "A_intent_contact_10um": 0.44,
+  "A_intent_rigid_cold_0.05": 7.3,
+  "A_rigid_cold_0.22": 33.5,
+  "D_0.02": 6.5,
+  "D_0.05": 17.4,
+  "D_0.20": 72.1,
+  "B_side_film_0.15x0.12": 4.2,
+  "B_prev_0.15x0.9": 31.9,
+  "C_slot_sides": 13.7
+ },
+ "combinations_per_chamber_Lpm": {
+  "optimistic": 11,
+  "nominal": 29,
+  "nominal_plus_B_prev": 57,
+  "rigid_0.22": 55
+ },
+ "gates_unchanged": {
+  "must_Lpm": 54,
+  "target_1pct_Lpm": 18
+ },
+ "verdict": "1% conditionally reachable: needs corner radial contact (radial float), D<=0.02-0.03, B confirmed as side-film",
+ "bottlenecks": [
+  "D corner-apex axial interface",
+  "B passage axial height undefined",
+  "corner radial thermal interference if rigid"
+ ],
+ "next": [
+  "intent v2: fix B section + tighten D",
+  "corner radial float / axial spring stroke spec"
+ ]
+}

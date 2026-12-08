@@ -1,0 +1,50 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="900" height="520" viewBox="0 0 900 520">
+  <rect width="900" height="520" fill="#0f1419"/>
+  <text x="24" y="36" fill="#e7ecf1" font-family="ui-sans-serif,system-ui" font-size="18">M2 prototype CNC — key fits (assumptions)</text>
+  <text x="24" y="58" fill="#8b98a5" font-family="ui-sans-serif,system-ui" font-size="12">cold apex radial 0.22 mm → hot +0.0538 mm (Al rotor / CI housing @ 105/150°C)</text>
+  <!-- boxes -->
+  <g font-family="ui-monospace,Menlo,monospace" font-size="12" fill="#e7ecf1">
+    <rect x="24" y="80" width="270" height="160" rx="8" fill="#1a222c" stroke="#2f3b48"/>
+    <text x="40" y="104" fill="#7dd3fc">1 HOUSING</text>
+    <text x="40" y="128">R=80.9  e=11.6  b=61.7</text>
+    <text x="40" y="148">wall radial 12</text>
+    <text x="40" y="168">trochoid ±0.02</text>
+    <text x="40" y="188">bore r +0.02/0</text>
+    <text x="40" y="208">Ra 0.4–0.8 bore</text>
+
+    <rect x="314" y="80" width="270" height="160" rx="8" fill="#1a222c" stroke="#2f3b48"/>
+    <text x="330" y="104" fill="#7dd3fc">2 SIDE PLATES ×2</text>
+    <text x="330" y="128">t=10 ±0.05</text>
+    <text x="330" y="148">thru ⌀28 H8</text>
+    <text x="330" y="168">exh ~1187 mm²</text>
+    <text x="330" y="188">int ~1588 mm²</text>
+    <text x="330" y="208">face Ra 0.8</text>
+
+    <rect x="604" y="80" width="272" height="160" rx="8" fill="#1a222c" stroke="#2f3b48"/>
+    <text x="620" y="104" fill="#7dd3fc">3 ROTOR</text>
+    <text x="620" y="128">tip = ideal−0.22</text>
+    <text x="620" y="148">tol 0/−0.02</text>
+    <text x="620" y="168">apex groove 2.0×6.0</text>
+    <text x="620" y="188">bore ⌀42.1 H7</text>
+    <text x="620" y="208">CR9 ~20.06 cc/face</text>
+
+    <rect x="24" y="260" width="420" height="160" rx="8" fill="#1a222c" stroke="#2f3b48"/>
+    <text x="40" y="284" fill="#7dd3fc">4 ECCENTRIC SHAFT</text>
+    <text x="40" y="308">e=11.6 ±0.01</text>
+    <text x="40" y="328">main ⌀20 g6 · ecc ⌀30 g6</text>
+    <text x="40" y="348">keyway 5×2.5×18 ass.</text>
+    <text x="40" y="368">journals Ra 0.4</text>
+    <text x="40" y="388">steel 42CrMo class</text>
+
+    <rect x="460" y="260" width="416" height="160" rx="8" fill="#1a222c" stroke="#2f3b48"/>
+    <text x="476" y="284" fill="#7dd3fc">5 END COVERS ×2</text>
+    <text x="476" y="308">OD ⌀90 · t=14</text>
+    <text x="476" y="328">bearing ⌀42 H7 ×12</text>
+    <text x="476" y="348">seal ⌀35 H8 ×7</text>
+    <text x="476" y="368">bolt PCD70×6 · dowel ⌀5</text>
+    <text x="476" y="388">Al 6061 assumed</text>
+  </g>
+  <text x="24" y="460" fill="#8b98a5" font-family="ui-sans-serif,system-ui" font-size="12">Quote package only — no PO / payment authorized. M2 leak/FMEP/oil gates unchanged.</text>
+  <text x="24" y="482" fill="#8b98a5" font-family="ui-sans-serif,system-ui" font-size="12">Housing / rotor / seals STEP re-exported at CLEARANCE_RADIAL_MM 0.22 (intent v2). Cold-rig assembly STEP not re-merged.</text>
+</svg>

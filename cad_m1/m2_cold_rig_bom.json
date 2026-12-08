@@ -1,0 +1,452 @@
+{
+  "title": "M2 冷態 rig 總裝配與落料",
+  "generated_local": "2026-12-08 17:41 HKT",
+  "design_point": {
+    "e_mm": 11.6,
+    "R_mm": 80.9,
+    "b_mm": 61.7,
+    "Vs_cc": 300.9,
+    "CR": 9
+  },
+  "locks": {
+    "main_bearing": "deep_groove_ball",
+    "output": "keyway",
+    "rotor": "aluminum",
+    "seals": "cast_iron",
+    "m2_gates_unchanged": true
+  },
+  "assembly": {
+    "one_liner": "冷態 rig 總裝有 STEP；油／水道示意已輸出；BOM 30 行；鍵槽=keyed_output_stub_cut；模式=full_compound。",
+    "assembly_step": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig.step",
+    "assembly_stl": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig.stl",
+    "merge_mode": "full_compound",
+    "not_merged": [],
+    "keyway_note": "keyed_output_stub_cut",
+    "oil_paths": {
+      "step": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/oil_galleries.step",
+      "stl": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/oil_galleries.stl"
+    },
+    "coolant_paths": {
+      "step": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/coolant_jacket.step",
+      "stl": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/coolant_jacket.stl"
+    },
+    "shaft_keyed": {
+      "step": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/eccentric_shaft_keyed.step",
+      "stl": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/eccentric_shaft_keyed.stl"
+    },
+    "screenshots": {
+      "xz": "/workspace/spherical-rotor-engine/cad_m1/shot_cold_rig_xz.png",
+      "exploded": "/workspace/spherical-rotor-engine/cad_m1/shot_cold_rig_exploded.png",
+      "oil_coolant_plan": "/workspace/spherical-rotor-engine/cad_m1/shot_cold_rig_oil_coolant_plan.png"
+    },
+    "fluid_md": "- **油**：獨立電動泵（M2）；示意進油→軸向孔→偏心噴油 stub→轉子內環道→回油。泵排量假設 ~4.0 cc/rev；待校：冷拖軸承+轉子噴油；暫 4–8 L/min 級。Mazda 式油冷轉子＝轉子內部走油帶走熱（通用描述）；本模型只示意環道＋噴油 stub，唔抄任何專利內部結構。\n- **水／液冷**：殼周向 jacket 帶＋進出水接口＋8 個鑽孔代理。殼周向簡化冷卻腔／鑽孔帶示意；非 CFD 優化水道。\n- 檔：`/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/oil_galleries.step`、`/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/coolant_jacket.step`",
+    "elapsed_s": 19.7
+  },
+  "oil": {
+    "inlet_od_mm": 10.0,
+    "gallery_id_mm": 6.0,
+    "rotor_channel_od_mm": 55.0,
+    "rotor_channel_id_mm": 46.0,
+    "rotor_channel_h_mm": 8.0,
+    "return_od_mm": 8.0,
+    "pump": {
+      "type": "electric_external_gerotor_or_vane_assumed",
+      "displacement_cc_per_rev_assumed": 4.0,
+      "target_flow_L_min_at_6000_note": "待校：冷拖軸承+轉子噴油；暫 4–8 L/min 級",
+      "drive": "independent_electric_per_M2_plan"
+    }
+  },
+  "coolant": {
+    "jacket_radial_inset_mm": 4.0,
+    "jacket_h_fraction_of_B": 0.72,
+    "port_od_mm": 12.0,
+    "n_circumferential_drills": 8,
+    "drill_d_mm": 8.0
+  },
+  "keyway": {
+    "width_mm": 5.0,
+    "depth_mm": 2.5,
+    "length_mm": 18.0,
+    "note": "輸出端鍵槽假設；待聯軸器規格"
+  },
+  "bom": [
+    {
+      "pn": "CR-HSG-001",
+      "name": "轉子殼（trochoid housing）",
+      "qty": 1,
+      "material": "鋁合金殼＋鐵襯（假設）或鑄鐵",
+      "process": "CNC／鑄造後精加工",
+      "source": "housing.step",
+      "status": "已有 STEP",
+      "cost_class": "原型機加工",
+      "cost_hkd": "待詢價",
+      "note": "含周向冷卻腔示意；真水道待鑽／鑄"
+    },
+    {
+      "pn": "CR-SP-EXH-001",
+      "name": "側板（排氣側＋真側口）",
+      "qty": 1,
+      "material": "鋁合金或鋼板（假設）",
+      "process": "CNC",
+      "source": "side_plate_exhaust_sideport.step",
+      "status": "已有 STEP",
+      "cost_class": "原型機加工",
+      "cost_hkd": "待詢價",
+      "note": "側口剪影已對齊 M1"
+    },
+    {
+      "pn": "CR-SP-INT-001",
+      "name": "側板（進氣側＋真側口）",
+      "qty": 1,
+      "material": "鋁合金或鋼板（假設）",
+      "process": "CNC",
+      "source": "side_plate_intake_sideport.step",
+      "status": "已有 STEP",
+      "cost_class": "原型機加工",
+      "cost_hkd": "待詢價",
+      "note": ""
+    },
+    {
+      "pn": "CR-ROT-001",
+      "name": "轉子（含密封槽＋升級內孔⌀42.1）",
+      "qty": 1,
+      "material": "鋁合金（鎖定）",
+      "process": "CNC",
+      "source": "rotor_grooved.step + bore upgrade note",
+      "status": "已有 STEP（孔仍待打回實體）",
+      "cost_class": "原型機加工",
+      "cost_hkd": "待詢價",
+      "note": "Vs／CR9 不變；內孔由 proxy→⌀42.1 待合體"
+    },
+    {
+      "pn": "CR-APX-001",
+      "name": "Apex 密封",
+      "qty": 3,
+      "material": "鑄鐵（鎖定）",
+      "process": "磨／線割",
+      "source": "seals/apex_seals.step",
+      "status": "已有 STEP",
+      "cost_class": "原型機加工",
+      "cost_hkd": "待詢價",
+      "note": "1.9×5.4×60.4 mm 假設"
+    },
+    {
+      "pn": "CR-SSD-001",
+      "name": "側密封",
+      "qty": 6,
+      "material": "鑄鐵（鎖定）",
+      "process": "磨／線割",
+      "source": "seals/side_seals.step",
+      "status": "已有 STEP",
+      "cost_class": "原型機加工",
+      "cost_hkd": "待詢價",
+      "note": ""
+    },
+    {
+      "pn": "CR-CNR-001",
+      "name": "Corner 密封（簡化銷）",
+      "qty": 6,
+      "material": "鑄鐵／鋼銷（假設）",
+      "process": "車／磨",
+      "source": "seals/corner_seals.step",
+      "status": "已有 STEP",
+      "cost_class": "原型機加工",
+      "cost_hkd": "待詢價",
+      "note": "簡化幾何"
+    },
+    {
+      "pn": "CR-SPR-001",
+      "name": "密封彈簧／波形簧（估計）",
+      "qty": 15,
+      "material": "彈簧鋼",
+      "process": "外購",
+      "source": "—",
+      "status": "僅規格",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "力曲線未定；apex×3＋側×6＋corner 估計"
+    },
+    {
+      "pn": "CR-SHA-001",
+      "name": "偏心軸（含輸出鍵槽）",
+      "qty": 1,
+      "material": "鋼（假設）",
+      "process": "車／銑／磨",
+      "source": "shaft_rig/eccentric_shaft.step＋鍵槽",
+      "status": "已有 STEP（鍵槽本輪補）",
+      "cost_class": "原型機加工",
+      "cost_hkd": "待詢價",
+      "note": "e=11.6；輸出鍵槽 5×2.5×18 假設"
+    },
+    {
+      "pn": "CR-BRG-M-001",
+      "name": "主軸承（深溝球 like 6004）",
+      "qty": 2,
+      "material": "軸承鋼",
+      "process": "外購",
+      "source": "shaft_rig/main_bearing_*.step",
+      "status": "已有 STEP（外形）",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "20×42×12；真型號待選"
+    },
+    {
+      "pn": "CR-BRG-E-001",
+      "name": "偏心軸承",
+      "qty": 1,
+      "material": "軸承鋼",
+      "process": "外購",
+      "source": "shaft_rig/ecc_bearing.step",
+      "status": "已有 STEP（外形）",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "30×42×20 假設"
+    },
+    {
+      "pn": "CR-OSL-001",
+      "name": "軸向油封（徑向唇）",
+      "qty": 2,
+      "material": "NBR／FKM（假設）",
+      "process": "外購",
+      "source": "shaft_rig/oil_seal_*.step",
+      "status": "已有 STEP（外形）",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "⌀20/⌀35/7"
+    },
+    {
+      "pn": "CR-ECV-EXH-001",
+      "name": "端蓋（排氣側）",
+      "qty": 1,
+      "material": "鋁合金（假設）",
+      "process": "CNC",
+      "source": "shaft_rig/end_cover_exh.step",
+      "status": "已有 STEP",
+      "cost_class": "原型機加工",
+      "cost_hkd": "待詢價",
+      "note": "含軸承座／油封座／進油口示意"
+    },
+    {
+      "pn": "CR-ECV-INT-001",
+      "name": "端蓋（進氣側）",
+      "qty": 1,
+      "material": "鋁合金（假設）",
+      "process": "CNC",
+      "source": "shaft_rig/end_cover_int.step",
+      "status": "已有 STEP",
+      "cost_class": "原型機加工",
+      "cost_hkd": "待詢價",
+      "note": ""
+    },
+    {
+      "pn": "CR-GEAR-001",
+      "name": "正時齒輪／固定齒輪",
+      "qty": 1,
+      "material": "鋼",
+      "process": "外購／滾齒",
+      "source": "—",
+      "status": "僅規格",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "冷拖可暫用代理固定比；點火前要實體"
+    },
+    {
+      "pn": "CR-OIL-PMP-001",
+      "name": "獨立電動機油泵",
+      "qty": 1,
+      "material": "總成",
+      "process": "外購",
+      "source": "—",
+      "status": "僅規格",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "對齊 M2：唔靠軸驅；排量假設 ~4 cc/rev，流量 4–8 L/min 待校"
+    },
+    {
+      "pn": "CR-OIL-SEP-001",
+      "name": "油氣分離器／回油收集",
+      "qty": 1,
+      "material": "鋁／鋼",
+      "process": "外購／改裝",
+      "source": "—",
+      "status": "僅規格",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "竄油計量用"
+    },
+    {
+      "pn": "CR-OIL-TNK-001",
+      "name": "油箱＋稱重台接口",
+      "qty": 1,
+      "material": "鋼／鋁",
+      "process": "外購／焊接",
+      "source": "—",
+      "status": "僅規格",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": ""
+    },
+    {
+      "pn": "CR-OIL-GAL-001",
+      "name": "油道示意件（進／軸向／噴／轉子環／回）",
+      "qty": 1,
+      "material": "示意／後鑽入實件",
+      "process": "示意 CAD＋實件鑽孔",
+      "source": "assembly_cold_rig/oil_galleries.*",
+      "status": "已有 STEP（示意）",
+      "cost_class": "原型機加工",
+      "cost_hkd": "待詢價",
+      "note": "非專利內部結構"
+    },
+    {
+      "pn": "CR-CLT-JK-001",
+      "name": "殼冷卻套／周向鑽孔帶示意",
+      "qty": 1,
+      "material": "與殼一體或外夾套",
+      "process": "鑄造／CNC 鑽",
+      "source": "assembly_cold_rig/coolant_jacket.*",
+      "status": "已有 STEP（示意）",
+      "cost_class": "原型機加工",
+      "cost_hkd": "待詢價",
+      "note": ""
+    },
+    {
+      "pn": "CR-CLT-FIT-001",
+      "name": "冷卻液進出接口（軟管接頭）",
+      "qty": 2,
+      "material": "黃銅／鋁",
+      "process": "外購",
+      "source": "—",
+      "status": "僅規格",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "⌀12 級假設"
+    },
+    {
+      "pn": "CR-CLT-PMP-001",
+      "name": "冷卻液循環泵＋恆溫",
+      "qty": 1,
+      "material": "總成",
+      "process": "外購／rig",
+      "source": "—",
+      "status": "僅規格",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "M2：液 30±5°C"
+    },
+    {
+      "pn": "CR-FST-001",
+      "name": "端蓋螺栓 M6（估計）",
+      "qty": 12,
+      "material": "8.8 級鋼",
+      "process": "外購",
+      "source": "—",
+      "status": "僅規格",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "每蓋 6；PCD 70"
+    },
+    {
+      "pn": "CR-FST-002",
+      "name": "定位銷 ⌀5（估計）",
+      "qty": 4,
+      "material": "鋼",
+      "process": "外購",
+      "source": "—",
+      "status": "僅規格",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "每蓋 2"
+    },
+    {
+      "pn": "CR-FST-003",
+      "name": "殼／側板緊固件包（估計）",
+      "qty": 1,
+      "material": "鋼",
+      "process": "外購",
+      "source": "—",
+      "status": "僅規格",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "數量待裝配圖"
+    },
+    {
+      "pn": "CR-KEY-001",
+      "name": "輸出鍵",
+      "qty": 1,
+      "material": "鋼",
+      "process": "外購／銑",
+      "source": "—",
+      "status": "僅規格",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "配 5×2.5 鍵槽"
+    },
+    {
+      "pn": "CR-SNS-TQ-001",
+      "name": "扭矩／轉速傳感器安裝座",
+      "qty": 1,
+      "material": "鋁",
+      "process": "CNC／外購適配",
+      "source": "—",
+      "status": "僅規格（可選）",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "M2 必須量扭矩"
+    },
+    {
+      "pn": "CR-SNS-T-001",
+      "name": "溫度傳感器座（殼／側板／軸承）",
+      "qty": 6,
+      "material": "不鏽鋼套筒",
+      "process": "外購／鑽孔攻牙",
+      "source": "—",
+      "status": "僅規格（可選）",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": ""
+    },
+    {
+      "pn": "CR-SNS-P-001",
+      "name": "室內測壓孔／火花塞孔適配",
+      "qty": 1,
+      "material": "鋼適配",
+      "process": "改裝",
+      "source": "—",
+      "status": "僅規格",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "冷拖可裝壓電傳感器"
+    },
+    {
+      "pn": "CR-MNT-001",
+      "name": "機腳／防護罩／聯軸器",
+      "qty": 1,
+      "material": "鋼／鋁",
+      "process": "焊接／外購",
+      "source": "—",
+      "status": "僅規格",
+      "cost_class": "外購",
+      "cost_hkd": "待詢價",
+      "note": "rig 安全件"
+    }
+  ],
+  "bom_row_count": 30,
+  "awaiting_ching": [
+    "先詢價邊幾件（建議五件原型 CNC＋軸承／油封／油泵外購）",
+    "油泵排量假設 ~4 cc/rev、4–8 L/min 要唔要改"
+  ],
+  "intent_v2_closeout": {
+    "generated_local": "2026-12-08 19:15 HKT",
+    "leak_nominal_Lpm_per_ch": 19.78,
+    "pass_must_54": true,
+    "STEP_rebuilt": true,
+    "RFQ": "awaiting Ching authorization",
+    "seal_steps": [
+      "cad_m1/seals/apex_seals.step",
+      "cad_m1/seals/side_seals.step",
+      "cad_m1/seals/corner_seals.step",
+      "cad_m1/seals/seal_pack.step"
+    ]
+  }
+}

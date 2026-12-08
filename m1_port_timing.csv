@@ -1,0 +1,5 @@
+event,shaft_abs_deg,shaft_rel_combustion_TDC_deg,leading_apex_housing_polar_deg,trailing_apex_housing_polar_deg
+exhaust_open,320.0,230.0,234.88,101.55
+exhaust_close,627.0,537.0,322.24,215.45
+intake_open,633.0,543.0,324.55,217.76
+intake_close,960.0,870.0,83.24,312.16

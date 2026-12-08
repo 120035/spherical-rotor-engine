@@ -1,0 +1,106 @@
+{
+  "metadata": {
+    "title": "Blockers resolution v0.3",
+    "generated": "2026-12-08",
+    "timezone": "Asia/Hong_Kong",
+    "prior": "iteration_v02",
+    "github": "no_repo_created",
+    "sensitivity": "Keep novel seal/cooling/CAD/performance targets private; public-safe: power_check + kinematics tools only"
+  },
+  "items": [
+    {
+      "id": 1,
+      "title": "nc / firings per shaft rev",
+      "status": "partial",
+      "one_liner": "Okabe n=3 解析+proxy → 每輸出軸轉約 2 次點火／轉子（置信中）；功率暫沿用 Wankel 幾何 /60 作下限。",
+      "artifacts": [
+        "kinematics_nc.md",
+        "kinematics_nc.py",
+        "kinematics_nc.json"
+      ],
+      "remaining": "CAD port timing vs ωt；鎖定輸出軸定義"
+    },
+    {
+      "id": 2,
+      "title": "Honest L2 morphology score",
+      "status": "resolved",
+      "one_liner": "球形 Okabe 類總分 17，低過 LiquidPiston X 同 SPARCS-Wankel（並列 25）；首機唔應以球體領跑。",
+      "artifacts": [
+        "l2_morphology_scores.json"
+      ],
+      "remaining": "選 top 路徑後做設計圍繞／授權策略"
+    },
+    {
+      "id": 3,
+      "title": "FTO sketch",
+      "status": "partial",
+      "one_liner": "Okabe US 已失效；LP 同 SPARCS（US8424504≈至2029）唔好抄。非正式法律意見。",
+      "artifacts": [
+        "fto_sketch.md",
+        "fto_sketch.json"
+      ],
+      "remaining": "律師 clearance + 全球家族 + claim chart"
+    },
+    {
+      "id": 4,
+      "title": "Bottoms-up BOM mass",
+      "status": "resolved",
+      "one_liner": "首機 15 kW≈18.4 kg、40 kW≈36.7 kg；原 45–55 kg／360+ kW 唔可信。",
+      "artifacts": [
+        "bom_mass_estimate.json",
+        "bom_mass_estimate.md"
+      ],
+      "remaining": "真實 CAD 體積×密度校準"
+    },
+    {
+      "id": 5,
+      "title": "SFC / emissions simplified model",
+      "status": "partial",
+      "one_liner": "文獻級 BSFC 帶約 280–420 g/kWh（SI 首機）；RENESIS 最佳 257、XTS 目標 <350。非 CFD。",
+      "artifacts": [
+        "sfc_emissions_model.json",
+        "sfc_emissions_model.md"
+      ],
+      "remaining": "測功機地圖；排放僅定性"
+    }
+  ],
+  "l2_totals": {
+    "LiquidPiston_X": 25,
+    "SPARCS_Wankel_AIE_class": 25,
+    "Spherical_precession_Okabe_class": 17,
+    "Nutating_disk": 16,
+    "Quasiturbine": 16
+  },
+  "recommendation": {
+    "primary_path": "SPARCS_Wankel_AIE_class OR licensed/design-around LiquidPiston_X principles — NOT pure Okabe spherical as lead hardware",
+    "spherical_role": "Research / differentiation track only until seal+thermal+PTO demos; do not stake first article on sphere",
+    "first_article": "15–40 kW on highest-TRL rotatable architecture with *novel* seal or cooling that clears FTO",
+    "why_spherical_loses_L2": "TRL 1 + manufacturability 1 + unproven seals dominate differentiation 5"
+  },
+  "files_written": [
+    "kinematics_nc.md",
+    "kinematics_nc.py",
+    "kinematics_nc.json",
+    "l2_morphology_scores.json",
+    "fto_sketch.md",
+    "fto_sketch.json",
+    "bom_mass_estimate.json",
+    "bom_mass_estimate.md",
+    "sfc_emissions_model.json",
+    "sfc_emissions_model.md",
+    "blockers_resolution_v03.md",
+    "blockers_resolution_v03.json"
+  ],
+  "pages": {
+    "v03": {
+      "title": "新世代旋轉引擎 · 卡住點破解 v0.3",
+      "canvas_id": "596737cb-94d2-414a-9b08-d32a161f1688",
+      "url": "https://cursor.com/canvas/store-3bed452e-50f3-4042-8c5c-418575221244/596737cb-94d2-414a-9b08-d32a161f1688"
+    },
+    "v02_updated": {
+      "title": "新世代旋轉／容積引擎 · 第一性迭代 v0.2",
+      "canvas_id": "73bd8f1d-f03e-4dc5-b3c8-45aca410c031",
+      "url": "https://cursor.com/canvas/store-3bed452e-50f3-4042-8c5c-418575221244/73bd8f1d-f03e-4dc5-b3c8-45aca410c031"
+    }
+  }
+}

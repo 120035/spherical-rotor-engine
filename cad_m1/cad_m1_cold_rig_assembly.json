@@ -1,0 +1,49 @@
+{
+  "title": "M2 冷態 rig 總裝配與落料",
+  "generated_local": "2026-12-08 17:41 HKT",
+  "one_liner": "冷態 rig 總裝有 STEP；油／水道示意已輸出；BOM 30 行；鍵槽=keyed_output_stub_cut；模式=full_compound。",
+  "assembly": {
+    "one_liner": "冷態 rig 總裝有 STEP；油／水道示意已輸出；BOM 30 行；鍵槽=keyed_output_stub_cut；模式=full_compound。",
+    "assembly_step": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig.step",
+    "assembly_stl": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig.stl",
+    "merge_mode": "full_compound",
+    "not_merged": [],
+    "keyway_note": "keyed_output_stub_cut",
+    "oil_paths": {
+      "step": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/oil_galleries.step",
+      "stl": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/oil_galleries.stl"
+    },
+    "coolant_paths": {
+      "step": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/coolant_jacket.step",
+      "stl": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/coolant_jacket.stl"
+    },
+    "shaft_keyed": {
+      "step": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/eccentric_shaft_keyed.step",
+      "stl": "/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/eccentric_shaft_keyed.stl"
+    },
+    "screenshots": {
+      "xz": "/workspace/spherical-rotor-engine/cad_m1/shot_cold_rig_xz.png",
+      "exploded": "/workspace/spherical-rotor-engine/cad_m1/shot_cold_rig_exploded.png",
+      "oil_coolant_plan": "/workspace/spherical-rotor-engine/cad_m1/shot_cold_rig_oil_coolant_plan.png"
+    },
+    "fluid_md": "- **油**：獨立電動泵（M2）；示意進油→軸向孔→偏心噴油 stub→轉子內環道→回油。泵排量假設 ~4.0 cc/rev；待校：冷拖軸承+轉子噴油；暫 4–8 L/min 級。Mazda 式油冷轉子＝轉子內部走油帶走熱（通用描述）；本模型只示意環道＋噴油 stub，唔抄任何專利內部結構。\n- **水／液冷**：殼周向 jacket 帶＋進出水接口＋8 個鑽孔代理。殼周向簡化冷卻腔／鑽孔帶示意；非 CFD 優化水道。\n- 檔：`/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/oil_galleries.step`、`/workspace/spherical-rotor-engine/cad_m1/assembly_cold_rig/coolant_jacket.step`",
+    "elapsed_s": 19.7
+  },
+  "bom_paths": {
+    "/workspace/spherical-rotor-engine": {
+      "md": "/workspace/spherical-rotor-engine/m2_cold_rig_bom.md",
+      "json": "/workspace/spherical-rotor-engine/m2_cold_rig_bom.json",
+      "csv": "/workspace/spherical-rotor-engine/m2_cold_rig_bom.csv"
+    },
+    "/workspace/spherical-rotor-engine/cad_m1": {
+      "md": "/workspace/spherical-rotor-engine/cad_m1/m2_cold_rig_bom.md",
+      "json": "/workspace/spherical-rotor-engine/cad_m1/m2_cold_rig_bom.json",
+      "csv": "/workspace/spherical-rotor-engine/cad_m1/m2_cold_rig_bom.csv"
+    }
+  },
+  "bom_row_count": 30,
+  "awaiting_ching": [
+    "先詢價邊幾件（建議五件原型 CNC＋軸承／油封／油泵外購）",
+    "油泵排量假設 ~4 cc/rev、4–8 L/min 要唔要改"
+  ]
+}

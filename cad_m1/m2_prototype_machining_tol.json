@@ -1,0 +1,388 @@
+{
+  "title": "M2 原型加工圖與公差包",
+  "generated_local": "2026-12-08 19:15 HKT",
+  "timezone": "Asia/Hong_Kong",
+  "purpose": "五件原型 CNC 詢價包；未授權落單／付款",
+  "design_point": {
+    "e_mm": 11.6,
+    "R_mm": 80.9,
+    "b_mm": 61.7,
+    "Vs_cc": 300.87,
+    "CR": 9
+  },
+  "apex_radial_clearance": {
+    "cold_design_mm": 0.22,
+    "hot_nominal_mm": 0.0538,
+    "hot_target_min_mm": 0.05,
+    "previous_cold_mm": 0.15,
+    "previous_hot_mm": -0.0162,
+    "materials_baseline": "Al rotor + cast_iron housing (or Al+Fe liner)",
+    "alpha_1e-6_per_K": {
+      "aluminum": 23.0,
+      "cast_iron": 11.0,
+      "steel": 12.0
+    },
+    "T_ref_C": 20.0,
+    "T_hot_housing_C": 105.0,
+    "T_hot_rotor_C": 150.0,
+    "formula": "gap_hot = gap_cold + R*α_h*(Th-Tref) - R*α_r*(Tr-Tref)",
+    "dR_housing_mm": 0.0756,
+    "dR_rotor_mm": 0.2419,
+    "machining_unilateral": {
+      "housing_trochoid_bore_radius": "+0.020 / 0 mm vs CAD",
+      "rotor_envelope_tip_radius": "0 / −0.020 mm vs CAD (never larger tip)",
+      "cold_gap_min_mm": 0.22,
+      "hot_gap_min_nominal_mm": 0.0538
+    },
+    "step_rebuild": "DONE 2026-12-08 HKT: CLEARANCE_RADIAL_MM=0.22; housing/rotor/rotor_grooved/seals STEP re-exported"
+  },
+  "parts": [
+    {
+      "id": "CR-HSG-001",
+      "name": "轉子殼（trochoid housing）",
+      "qty": 1,
+      "material_assumed": "鑄鐵 HT250／FC250 或鋁 6061＋鐵襯（待 Ching）",
+      "process": "CNC／鑄造後精銑＋搪磨 trochoid",
+      "envelope": {
+        "approx_outer_radius_mm": 104.5,
+        "height_mm": 61.7,
+        "wall_radial_mm": 12.0
+      },
+      "key_dims": [
+        {
+          "name": "trochoid generating R",
+          "value": "80.9 mm",
+          "tol": "型面輪廓 ±0.02（假設）"
+        },
+        {
+          "name": "e",
+          "value": "11.6 mm",
+          "tol": "型面內建"
+        },
+        {
+          "name": "axial width b",
+          "value": "61.7 mm",
+          "tol": "±0.05"
+        },
+        {
+          "name": "apex radial cold gap vs rotor",
+          "value": "0.22 mm design",
+          "tol": "bore radius +0.02/0"
+        },
+        {
+          "name": "coolant jacket",
+          "value": "示意周向腔／鑽孔",
+          "tol": "非關鍵"
+        }
+      ],
+      "surface": {
+        "trochoid_bore": "Ra 0.4–0.8 μm（搪磨假設）",
+        "flange_faces": "Ra 1.6 μm"
+      },
+      "step": "/workspace/spherical-rotor-engine/cad_m1/housing.step",
+      "note": "STEP 已按冷態徑向 0.22 重匯；trochoid bore 單邊 +0.02/0"
+    },
+    {
+      "id": "CR-SP-EXH-001 / CR-SP-INT-001",
+      "name": "側板×2（排氣／進氣，開口不同）",
+      "qty": 2,
+      "material_assumed": "鋁 6061-T6 或鋼板（假設）",
+      "process": "CNC 平板＋側口線割／銑",
+      "envelope": {
+        "thickness_mm": 10.0,
+        "shaft_thru_d_mm": 28.0
+      },
+      "key_dims": [
+        {
+          "name": "thickness",
+          "value": "10.0 mm",
+          "tol": "±0.05；平面度 0.02"
+        },
+        {
+          "name": "shaft thru",
+          "value": "⌀28.0",
+          "tol": "H8"
+        },
+        {
+          "name": "exhaust port area",
+          "value": "~1187 mm²",
+          "tol": "剪影對齊 M1 時序"
+        },
+        {
+          "name": "intake port area",
+          "value": "~1588 mm²",
+          "tol": "剪影對齊 M1 時序"
+        },
+        {
+          "name": "port edge to trochoid",
+          "value": "見 sideport CAD",
+          "tol": "輪廓 ±0.1"
+        },
+        {
+          "name": "dowel / bolt pattern",
+          "value": "對齊端蓋／殼法蘭",
+          "tol": "位置度 ⌀0.05"
+        }
+      ],
+      "surface": {
+        "inner_face": "Ra 0.8 μm（側密封跑合面）",
+        "outer": "Ra 3.2 μm"
+      },
+      "step": [
+        "/workspace/spherical-rotor-engine/cad_m1/side_plate_exhaust_sideport.step",
+        "/workspace/spherical-rotor-engine/cad_m1/side_plate_intake_sideport.step"
+      ],
+      "note": "兩件開口唔同，分開報價；可共用外廓＋基準"
+    },
+    {
+      "id": "CR-ROT-001",
+      "name": "轉子（密封槽＋CR9 凹穴）",
+      "qty": 1,
+      "material_assumed": "鋁 6061-T6（暫）或 7075-T6（待 Ching）",
+      "process": "CNC 五軸／三軸＋線割槽；內孔精鏜",
+      "envelope": {
+        "axial_b_mm": 61.7,
+        "tip_radius_vs_housing": "R−0.22",
+        "bore_d_mm": 42.1
+      },
+      "key_dims": [
+        {
+          "name": "axial width b",
+          "value": "61.7 mm",
+          "tol": "±0.03；兩面平行 0.02"
+        },
+        {
+          "name": "apex tip envelope",
+          "value": "ideal − 0.22 mm",
+          "tol": "0 / −0.02（tip 唔大過 CAD）"
+        },
+        {
+          "name": "apex groove",
+          "value": "2.0 × 6.0 mm ×3",
+          "tol": "寬 +0.02/0；深 ±0.05"
+        },
+        {
+          "name": "side seal groove",
+          "value": "1.0 × 2.5 mm ×6",
+          "tol": "寬 +0.02/0"
+        },
+        {
+          "name": "CR9 recess",
+          "value": "~20.06 cc／面；深~5.34×70×53.7",
+          "tol": "體積 ±2%"
+        },
+        {
+          "name": "ecc bearing bore",
+          "value": "⌀42.1",
+          "tol": "H7；同軸度 ⌀0.02 vs 幾何中心"
+        },
+        {
+          "name": "corner seat (intent v2)",
+          "value": "6×；外面目標 80.85；座深 3.5；徑向浮動≥0.20；D↔apex 0.025",
+          "tol": "座配合 0.02–0.04；D 帶 0.02–0.03"
+        }
+      ],
+      "surface": {
+        "flanks": "Ra 0.8–1.6 μm",
+        "bore": "Ra 0.8 μm",
+        "seal_grooves": "Ra 1.6 μm"
+      },
+      "step": "/workspace/spherical-rotor-engine/cad_m1/rotor_grooved.step",
+      "note": "含 apex／側密封槽＋intent v2 corner 座（浮動≥0.20）；tip 0/−0.02；Vs／CR9 唔改"
+    },
+    {
+      "id": "CR-SHA-001",
+      "name": "偏心軸",
+      "qty": 1,
+      "material_assumed": "調質鋼 42CrMo／4140（假設）",
+      "process": "車＋銑鍵槽＋磨軸頸",
+      "envelope": {
+        "e_mm": 11.6,
+        "main_journal_d_mm": 20.0,
+        "ecc_journal_d_mm": 30.0,
+        "overall_z_span_mm": 183.7
+      },
+      "key_dims": [
+        {
+          "name": "eccentricity e",
+          "value": "11.6 mm",
+          "tol": "±0.01"
+        },
+        {
+          "name": "main journals",
+          "value": "⌀20.0",
+          "tol": "g6 或 h6（配合深溝球）"
+        },
+        {
+          "name": "ecc journal",
+          "value": "⌀30.0",
+          "tol": "g6；寬 22 mm 級"
+        },
+        {
+          "name": "cheek OD",
+          "value": "⌀38.0",
+          "tol": "±0.1"
+        },
+        {
+          "name": "output keyway",
+          "value": "5×2.5×18 mm 假設",
+          "tol": "寬 P9"
+        },
+        {
+          "name": "journal runout",
+          "value": "—",
+          "tol": "跳動 ≤0.01 mm"
+        }
+      ],
+      "surface": {
+        "journals": "Ra 0.4 μm 磨",
+        "elsewhere": "Ra 1.6 μm"
+      },
+      "step": "/workspace/spherical-rotor-engine/cad_m1/shaft_rig/eccentric_shaft.step",
+      "note": "輸出暫鍵槽；正時齒輪位未畫"
+    },
+    {
+      "id": "CR-ECV-EXH-001 / CR-ECV-INT-001",
+      "name": "端蓋×2",
+      "qty": 2,
+      "material_assumed": "鋁 6061-T6（假設）",
+      "process": "CNC",
+      "envelope": {
+        "outer_d_mm": 90.0,
+        "thickness_mm": 14.0
+      },
+      "key_dims": [
+        {
+          "name": "outer OD",
+          "value": "⌀90.0",
+          "tol": "±0.1"
+        },
+        {
+          "name": "bearing seat",
+          "value": "⌀42.0 × 深 12",
+          "tol": "H7"
+        },
+        {
+          "name": "oil seal bore",
+          "value": "⌀35.0 × 深 7",
+          "tol": "H8"
+        },
+        {
+          "name": "bolt PCD",
+          "value": "⌀70 ×6×⌀6.5",
+          "tol": "位置度 ⌀0.1"
+        },
+        {
+          "name": "dowel",
+          "value": "⌀5 ×2 @ PCD 55",
+          "tol": "H7／位置度 ⌀0.02"
+        }
+      ],
+      "surface": {
+        "bearing_seat": "Ra 0.8 μm",
+        "faces": "Ra 1.6 μm"
+      },
+      "step": [
+        "/workspace/spherical-rotor-engine/cad_m1/shaft_rig/end_cover_exh.step",
+        "/workspace/spherical-rotor-engine/cad_m1/shaft_rig/end_cover_int.step"
+      ],
+      "note": "兩件可近似同一圖；油口示意可後鑽"
+    },
+    {
+      "id": "CR-SEAL-PKG-001",
+      "name": "密封件包（apex×3／側×6／corner×6）",
+      "qty": 1,
+      "material_assumed": "鑄鐵密封（corner 可鋼銷）（假設）",
+      "process": "CNC／線割／磨工作面",
+      "envelope": {
+        "apex_mm": "1.9×5.4×60.4",
+        "side_mm": "厚0.9／高2.2",
+        "corner_mm": "外面 r80.85；板 5.7×2.8×0.675＋銷 ⌀2.8×3.5"
+      },
+      "key_dims": [
+        {
+          "name": "corner outer r",
+          "value": "80.85",
+          "tol": "冷態對殼隙名義 0.05；要徑向浮動"
+        },
+        {
+          "name": "corner↔apex D",
+          "value": "0.025",
+          "tol": "0.02–0.03"
+        },
+        {
+          "name": "corner↔side end",
+          "value": "0.15",
+          "tol": "±0.05"
+        },
+        {
+          "name": "radial float travel",
+          "value": "≥0.20",
+          "tol": "規格"
+        },
+        {
+          "name": "axial spring stroke",
+          "value": "≥0.15",
+          "tol": "規格；突出面 0.05"
+        }
+      ],
+      "surface": {
+        "working_faces": "Ra 0.4–0.8 μm（假設）"
+      },
+      "step": [
+        "/workspace/spherical-rotor-engine/cad_m1/seals/apex_seals.step",
+        "/workspace/spherical-rotor-engine/cad_m1/seals/side_seals.step",
+        "/workspace/spherical-rotor-engine/cad_m1/seals/corner_seals.step",
+        "/workspace/spherical-rotor-engine/cad_m1/seals/seal_pack.step"
+      ],
+      "note": "彈簧未實體；intent v2 洩漏名義 ≈19.8 L/min／腔（紙面）"
+    }
+  ],
+  "bought_out_specs_only": [
+    {
+      "id": "CR-BRG-M-001",
+      "spec": "深溝球 like 6004：20×42×12 ×2"
+    },
+    {
+      "id": "CR-BRG-E-001",
+      "spec": "偏心軸承 30×42×20 ×1（假設）"
+    },
+    {
+      "id": "CR-OSL-001",
+      "spec": "徑向唇油封 ⌀20/⌀35/7 ×2"
+    },
+    {
+      "id": "CR-OIL-PMP-001",
+      "spec": "電動油泵 ~4 cc/rev，4–8 L/min"
+    }
+  ],
+  "m2_gates_unchanged": {
+    "static_leak_L_per_min": 54,
+    "fmep_MPa_at_6k": 0.25,
+    "oil_blowby_g_per_h_at_6k": 44
+  },
+  "awaiting_ching": [
+    "轉子鋁：6061-T6 vs 7075-T6（暫 6061）",
+    "殼：鑄鐵 vs 鋁＋鐵襯（暫鑄鐵／鐵襯）"
+  ],
+  "disclaimer": "未授權落單／付款；本包只供詢價。全部公差／粗糙度為工程假設。",
+  "intent_v2_alignment": {
+    "source": "theory_corner_intent_v2.md",
+    "corner_outer_r_mm": 80.85,
+    "D_corner_apex_mm": 0.025,
+    "D_range_mm": [
+      0.02,
+      0.03
+    ],
+    "B_section_mm": [
+      0.15,
+      0.12
+    ],
+    "side_seal_end_to_corner_mm": 0.15,
+    "corner_radial_float_min_mm": 0.2,
+    "corner_axial_spring_stroke_min_mm": 0.15,
+    "leak_nominal_Lpm_per_ch": 19.78,
+    "leak_optimistic_Lpm_per_ch": 11.15,
+    "gates_unchanged": true
+  }
+}

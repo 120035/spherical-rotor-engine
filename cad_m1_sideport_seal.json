@@ -1,0 +1,716 @@
+{
+  "metadata": {
+    "title": "M1 CAD deepening - true side-port silhouettes + simplified seal grooves",
+    "generated": "2026-12-08",
+    "timezone": "Asia/Hong_Kong",
+    "authorized_by": "pt395u",
+    "tool": "CadQuery 2.8.0 + OCP 7.9.3, shapely 2.2 (venv cad_m1/.venv)"
+  },
+  "design_point_locked": {
+    "e_mm": 11.6,
+    "R_mm": 80.9,
+    "b_mm": 61.7,
+    "K_t": 6.974137931034483,
+    "geometric_displacement_L": 0.3,
+    "static_CR": 9,
+    "recess_cc": 20.055303933600364
+  },
+  "side_ports": {
+    "method": "maximal side-plate region exposed to chamber 0 only within its timing window (union of chamber-0 polygons inside window minus union outside window), shapely booleans",
+    "timing_assumption": "RENESIS 13B-MSP standard-output side intake + side exhaust (from M1); not optimised",
+    "events_shaft_deg": {
+      "exhaust_open": 320.0,
+      "exhaust_close": 627.0,
+      "intake_open": 633.0,
+      "intake_close": 960.0
+    },
+    "chamber0_combustion_TDC_shaft_deg": 90.0,
+    "sweep_step_deg": 1.0,
+    "exhaust": {
+      "plate": "bottom (z=-10..0)",
+      "area_mm2": 1187.133758871271,
+      "min_distance_to_housing_bore_mm": 0.7349485722210012,
+      "overlap_rotor_always_covered_mm2": 0.0994801318362985,
+      "overlap_side_seal_swept_mm2": 1112.0105255345263,
+      "overlap_side_seal_always_inside_mm2": 0.0,
+      "overlap_oil_seal_swept_r30plus1_mm2": 0.0
+    },
+    "intake": {
+      "plate": "top (z=b..b+10)",
+      "area_mm2": 1588.1251429440692,
+      "min_distance_to_housing_bore_mm": 0.7349485722210141,
+      "overlap_rotor_always_covered_mm2": 0.11533960206694063,
+      "overlap_side_seal_swept_mm2": 1497.4212844701585,
+      "overlap_side_seal_always_inside_mm2": 0.0,
+      "overlap_oil_seal_swept_r30plus1_mm2": 0.0
+    },
+    "exhaust_intake_overlap_mm2": 0.0,
+    "timing_check": {
+      "exhaust": {
+        "chamber0": {
+          "open_segments_shaft_deg": [
+            [
+              320.0,
+              626.0
+            ]
+          ],
+          "peak_open_area_mm2": 1006.9246440966348
+        },
+        "chamber1": {
+          "open_segments_shaft_deg": [
+            [
+              -40.0,
+              266.0
+            ]
+          ],
+          "peak_open_area_mm2": 1006.9246440966328
+        },
+        "chamber2": {
+          "open_segments_shaft_deg": [
+            [
+              680.0,
+              986.0
+            ]
+          ],
+          "peak_open_area_mm2": 1006.9246440966366
+        }
+      },
+      "intake": {
+        "chamber0": {
+          "open_segments_shaft_deg": [
+            [
+              634.0,
+              960.0
+            ]
+          ],
+          "peak_open_area_mm2": 1339.758686199247
+        },
+        "chamber1": {
+          "open_segments_shaft_deg": [
+            [
+              274.0,
+              600.0
+            ]
+          ],
+          "peak_open_area_mm2": 1339.7586861992465
+        },
+        "chamber2": {
+          "open_segments_shaft_deg": [
+            [
+              -86.0,
+              240.0
+            ]
+          ],
+          "peak_open_area_mm2": 1339.7586861992484
+        }
+      }
+    },
+    "simplifications": [
+      "ideal inner-envelope rotor flank (no 0.15 mm clearance, no apex tip softening, no parallel offset a)",
+      "port = maximal timing-consistent region; no rounding, no bridges for corner seals, no flow optimisation",
+      "one exhaust port on one side plate and one intake port on the other (not double-sided)",
+      "no intake/exhaust manifold or duct geometry"
+    ]
+  },
+  "seal_grooves": {
+    "apex_groove": {
+      "count": 3,
+      "width_mm": 2.0,
+      "depth_mm": 6.0,
+      "axial": "through full rotor width b",
+      "removed_volume_cc": 1.6563004277774598
+    },
+    "side_seal_groove": {
+      "faces": 2,
+      "segments_per_face": 3,
+      "width_mm": 1.0,
+      "depth_mm": 2.5,
+      "centreline_inset_from_ideal_flank_mm": 4.0,
+      "corner_gap_arc_mm_each_end": 1.6,
+      "removed_volume_cc": 2.015482219717116
+    },
+    "corner_seat": {
+      "count": 6,
+      "outer_r_mm": 80.85,
+      "radial_h_mm": 5.7,
+      "tang_w_mm": 2.8,
+      "float_travel_mm": 0.2,
+      "fit_mm": 0.03,
+      "stem_d_mm": 2.8,
+      "seat_depth_mm": 3.5,
+      "D_gap_to_apex_mm": 0.025,
+      "removed_volume_cc": 0.03131678864941932
+    },
+    "note": "intent v2: corner seats + narrowed CORNER_GAP_ARC; springs not solid; no patent-specific geometry"
+  },
+  "checks_vs_m1": {
+    "Vs_envelope_cc": 300.8661123701099,
+    "Vs_m1_cc": 300.86619806015534,
+    "Vs_delta_cc": -8.569004546643555e-05,
+    "apex_arc_per_shaft_rev_mm": 161.91302969302765,
+    "apex_arc_m1_mm": 161.91302969302765,
+    "apex_arc_delta_mm": 0.0,
+    "recess_volume_cc": 20.055303933600364,
+    "recess_target_cc": 20.055303933600364,
+    "recess_delta_cc": 0.0
+  },
+  "recess_groove_interference": {
+    "groove_removed_inside_recess_boxes_mm3": [
+      0.0,
+      0.0,
+      0.0
+    ],
+    "recess_axial_land_each_side_mm": 4.0,
+    "side_seal_groove_depth_mm": 2.5,
+    "axial_gap_side_groove_to_recess_mm": 1.5,
+    "recess_cut_by_grooves": false
+  },
+  "cad_solid_volumes_cm3": {
+    "rotor_base": 737.5731189714954,
+    "rotor_grooved": 733.8700195353514,
+    "side_plate_exhaust": 280.9132474721422,
+    "side_plate_intake": 276.897499454717
+  },
+  "exports": {
+    "rotor_grooved": [
+      "/workspace/spherical-rotor-engine/cad_m1/rotor_grooved.step",
+      "/workspace/spherical-rotor-engine/cad_m1/rotor_grooved.stl"
+    ],
+    "side_plate_exhaust_sideport": [
+      "/workspace/spherical-rotor-engine/cad_m1/side_plate_exhaust_sideport.step",
+      "/workspace/spherical-rotor-engine/cad_m1/side_plate_exhaust_sideport.stl"
+    ],
+    "side_plate_intake_sideport": [
+      "/workspace/spherical-rotor-engine/cad_m1/side_plate_intake_sideport.step",
+      "/workspace/spherical-rotor-engine/cad_m1/side_plate_intake_sideport.stl"
+    ],
+    "assembly_sideport_seal": [
+      "/workspace/spherical-rotor-engine/cad_m1/assembly_sideport_seal.step",
+      "/workspace/spherical-rotor-engine/cad_m1/assembly_sideport_seal.stl"
+    ],
+    "screenshots": {
+      "port_plan": "/workspace/spherical-rotor-engine/cad_m1/shot_sideport_plan.png",
+      "opening": "/workspace/spherical-rotor-engine/cad_m1/shot_sideport_opening.png",
+      "rotor_grooves": "/workspace/spherical-rotor-engine/cad_m1/shot_rotor_grooves.png",
+      "assembly": "/workspace/spherical-rotor-engine/cad_m1/shot_sideport_assembly.png"
+    }
+  },
+  "port_outlines_xy_mm": {
+    "exhaust": [
+      [
+        [
+          -42.192,
+          23.529
+        ],
+        [
+          -43.394,
+          19.674
+        ],
+        [
+          -44.15,
+          16.742
+        ],
+        [
+          -44.803,
+          13.692
+        ],
+        [
+          -45.377,
+          10.237
+        ],
+        [
+          -45.786,
+          6.755
+        ],
+        [
+          -46.031,
+          3.177
+        ],
+        [
+          -46.1,
+          -0.249
+        ],
+        [
+          -45.999,
+          -3.836
+        ],
+        [
+          -45.728,
+          -7.354
+        ],
+        [
+          -45.29,
+          -10.841
+        ],
+        [
+          -44.669,
+          -14.364
+        ],
+        [
+          -43.921,
+          -17.688
+        ],
+        [
+          -43.069,
+          -20.792
+        ],
+        [
+          -41.944,
+          -24.242
+        ],
+        [
+          -40.685,
+          -27.536
+        ],
+        [
+          -39.289,
+          -30.708
+        ],
+        [
+          -37.854,
+          -33.594
+        ],
+        [
+          -36.177,
+          -36.598
+        ],
+        [
+          -34.186,
+          -39.768
+        ],
+        [
+          -32.212,
+          -42.581
+        ],
+        [
+          -29.962,
+          -45.459
+        ],
+        [
+          -27.936,
+          -47.804
+        ],
+        [
+          -25.652,
+          -50.211
+        ],
+        [
+          -23.267,
+          -52.489
+        ],
+        [
+          -20.89,
+          -54.554
+        ],
+        [
+          -18.061,
+          -56.775
+        ],
+        [
+          -15.096,
+          -58.857
+        ],
+        [
+          -12.264,
+          -60.634
+        ],
+        [
+          -9.35,
+          -62.272
+        ],
+        [
+          -6.272,
+          -63.802
+        ],
+        [
+          -3.279,
+          -65.111
+        ],
+        [
+          0.0,
+          -66.354
+        ],
+        [
+          -4.869,
+          -67.861
+        ],
+        [
+          -9.802,
+          -68.997
+        ],
+        [
+          -15.457,
+          -68.602
+        ],
+        [
+          -19.885,
+          -68.175
+        ],
+        [
+          -24.424,
+          -67.623
+        ],
+        [
+          -28.873,
+          -66.96
+        ],
+        [
+          -32.763,
+          -66.272
+        ],
+        [
+          -37.001,
+          -65.398
+        ],
+        [
+          -40.876,
+          -64.473
+        ],
+        [
+          -44.849,
+          -63.386
+        ],
+        [
+          -48.422,
+          -62.274
+        ],
+        [
+          -49.601,
+          -58.203
+        ],
+        [
+          -50.549,
+          -54.143
+        ],
+        [
+          -51.322,
+          -49.856
+        ],
+        [
+          -51.962,
+          -44.83
+        ],
+        [
+          -52.351,
+          -39.695
+        ],
+        [
+          -52.496,
+          -34.492
+        ],
+        [
+          -52.435,
+          -29.748
+        ],
+        [
+          -52.155,
+          -24.252
+        ],
+        [
+          -51.696,
+          -19.004
+        ],
+        [
+          -50.979,
+          -13.115
+        ],
+        [
+          -50.102,
+          -7.462
+        ],
+        [
+          -48.841,
+          -0.788
+        ],
+        [
+          -47.431,
+          5.533
+        ],
+        [
+          -45.923,
+          11.405
+        ],
+        [
+          -44.034,
+          17.894
+        ],
+        [
+          -43.149,
+          20.679
+        ],
+        [
+          -42.685,
+          22.081
+        ],
+        [
+          -42.482,
+          22.685
+        ],
+        [
+          -42.192,
+          23.529
+        ]
+      ]
+    ],
+    "intake": [
+      [
+        [
+          0.0,
+          -66.354
+        ],
+        [
+          3.768,
+          -64.908
+        ],
+        [
+          7.253,
+          -63.335
+        ],
+        [
+          10.582,
+          -61.602
+        ],
+        [
+          13.824,
+          -59.681
+        ],
+        [
+          16.781,
+          -57.702
+        ],
+        [
+          19.709,
+          -55.51
+        ],
+        [
+          22.547,
+          -53.133
+        ],
+        [
+          25.303,
+          -50.558
+        ],
+        [
+          27.936,
+          -47.804
+        ],
+        [
+          30.271,
+          -45.08
+        ],
+        [
+          32.759,
+          -41.832
+        ],
+        [
+          34.667,
+          -39.039
+        ],
+        [
+          36.779,
+          -35.561
+        ],
+        [
+          38.422,
+          -32.491
+        ],
+        [
+          40.222,
+          -28.636
+        ],
+        [
+          41.606,
+          -25.178
+        ],
+        [
+          42.852,
+          -21.505
+        ],
+        [
+          43.879,
+          -17.856
+        ],
+        [
+          44.763,
+          -13.894
+        ],
+        [
+          45.356,
+          -10.384
+        ],
+        [
+          45.817,
+          -6.412
+        ],
+        [
+          46.049,
+          -2.71
+        ],
+        [
+          46.088,
+          1.376
+        ],
+        [
+          45.929,
+          4.971
+        ],
+        [
+          45.545,
+          8.969
+        ],
+        [
+          45.004,
+          12.588
+        ],
+        [
+          44.183,
+          16.602
+        ],
+        [
+          43.261,
+          20.134
+        ],
+        [
+          42.016,
+          24.039
+        ],
+        [
+          40.767,
+          27.334
+        ],
+        [
+          39.171,
+          30.958
+        ],
+        [
+          37.508,
+          34.239
+        ],
+        [
+          40.534,
+          28.401
+        ],
+        [
+          43.254,
+          22.644
+        ],
+        [
+          46.171,
+          15.841
+        ],
+        [
+          48.656,
+          9.431
+        ],
+        [
+          51.046,
+          2.543
+        ],
+        [
+          52.993,
+          -3.768
+        ],
+        [
+          54.826,
+          -10.569
+        ],
+        [
+          56.268,
+          -16.881
+        ],
+        [
+          57.424,
+          -23.11
+        ],
+        [
+          58.187,
+          -28.476
+        ],
+        [
+          58.717,
+          -33.862
+        ],
+        [
+          58.973,
+          -38.69
+        ],
+        [
+          58.978,
+          -44.274
+        ],
+        [
+          58.681,
+          -49.479
+        ],
+        [
+          58.126,
+          -54.219
+        ],
+        [
+          57.296,
+          -58.867
+        ],
+        [
+          53.582,
+          -60.416
+        ],
+        [
+          49.688,
+          -61.85
+        ],
+        [
+          46.111,
+          -63.009
+        ],
+        [
+          41.367,
+          -64.347
+        ],
+        [
+          37.241,
+          -65.344
+        ],
+        [
+          32.763,
+          -66.272
+        ],
+        [
+          28.873,
+          -66.96
+        ],
+        [
+          23.332,
+          -67.766
+        ],
+        [
+          16.293,
+          -68.53
+        ],
+        [
+          9.802,
+          -68.997
+        ],
+        [
+          7.076,
+          -68.417
+        ],
+        [
+          4.5,
+          -67.761
+        ],
+        [
+          0.0,
+          -66.354
+        ]
+      ]
+    ]
+  },
+  "still_missing_for_true_m2_cad": [
+    "real apex / side / corner seal parts (thickness, springs, corner-seal bosses) and tolerances",
+    "rotor parallel offset a and flank recess shape (combustion-optimised) instead of rectangular proxy",
+    "port edge rounding / corner-seal support bridges; side-seal crossing angle over port edges",
+    "oil seals, coolant / oil passages, bolt pattern, bearings, eccentric shaft, gears",
+    "thermal distortion and clearance stack-up (cold -> hot)",
+    "port flow / discharge coefficient (CFD or flow bench)"
+  ]
+}

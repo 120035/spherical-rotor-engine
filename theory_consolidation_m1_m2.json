@@ -1,0 +1,138 @@
+{
+  "title": "首機理論收束（M1–M2）",
+  "generated_local": "2026-12-08 Asia/Hong_Kong",
+  "authorized_by": "pt407u",
+  "status": "theory_consolidation_no_test_data",
+  "explicitly_not_done": [
+    "RFQ",
+    "purchase_order",
+    "STEP_rebuild",
+    "patent_copy"
+  ],
+  "locked": {
+    "e_mm": 11.6,
+    "R_mm": 80.9,
+    "b_mm": 61.7,
+    "K_t": 6.974137931034483,
+    "Vs_cc": 300.87,
+    "CR_static": 9,
+    "recess_cc_per_face": 20.06,
+    "apex_radial_cold_mm": 0.22,
+    "apex_radial_hot_nominal_mm": 0.0538,
+    "materials": {
+      "rotor": "Al6061",
+      "housing": "cast_iron"
+    },
+    "m2_gates": {
+      "static_leak_L_per_min": 54,
+      "fmep_MPa_at_6k": 0.25,
+      "oil_carry_g_per_h_at_6k": 44
+    },
+    "design_point": {
+      "power_kW": 25,
+      "rpm": 6000,
+      "BMEP_geom_MPa": 0.83,
+      "torque_Nm": 39.8
+    }
+  },
+  "one_liner": {
+    "theory_ready": "e/R/b, Vs, CR9, cold gap 0.22, Al/CI, M2 gates locked; kinematics + thermal gap consistent",
+    "unproven": "real leak after seal seating, cold FMEP/oil, fired BMEP/BSFC"
+  },
+  "kinematics_m1": {
+    "apex_arc_mm_per_shaft_rev": 161.91,
+    "v_avg_m_s_at_6k": 16.19,
+    "v_peak_m_s_at_6k": 24.23,
+    "side_port_mm2": {
+      "exhaust": 1187,
+      "intake": 1588
+    },
+    "calc_vs_assumption": "see md table"
+  },
+  "thermal_gap": {
+    "formula": "g_hot = g_cold + R*α_h*(Th-Tref) - R*α_r*(Tr-Tref)",
+    "alpha_1e-6_per_K": {
+      "Al": 23.0,
+      "CI": 11.0
+    },
+    "T_ref_C": 20,
+    "T_h_C": 105,
+    "T_r_C": 150,
+    "dR_housing_mm": 0.0756,
+    "dR_rotor_mm": 0.2419,
+    "g_cold_old_mm": 0.15,
+    "g_hot_old_mm": -0.0162,
+    "g_cold_mm": 0.22,
+    "g_hot_mm": 0.0538,
+    "g_cold_min_for_g_hot_0p05_mm": 0.216,
+    "conclusion_zh": "冷態 0.15→0.22 mm 令熱態名義間隙由負變正（≈+0.054 mm）；同 Al/CI、105/150°C 假設自洽。"
+  },
+  "leak_order_of_magnitude": {
+    "not_CFD": true,
+    "Q_intake_eq_L_per_min_at_6k": 1805,
+    "gate_L_per_min": 54,
+    "gate_as_pct_intake": 3.0,
+    "model": "laminar slit Q=n*b*h_eff^3*dp/(12*mu*L_land)",
+    "assumptions": {
+      "n_apex": 3,
+      "L_land_mm": 1.5,
+      "dp_MPa_gauge": 0.5,
+      "mu_air_Pa_s": 1.8e-05
+    },
+    "h_eff_um_for_54_Lpm": 14.7,
+    "h_eff_um_for_18_Lpm": 10.2,
+    "conclusion_zh": "54 L/min 門檻同剩餘有效縫高 ~15 μm 階同階；要求密封貼合把幾何冷隙間填到微米級——階量自洽，非真機預測。"
+  },
+  "fmep_order_of_magnitude": {
+    "convention": "FMEP=2πT/Vd geometric nc=1",
+    "gate_MPa": 0.25,
+    "gate_T_Nm": 12.0,
+    "v_avg_m_s": 16.19,
+    "apex_only_cold_FMEP_MPa": 0.008,
+    "with_bearings_assumed_FMEP_MPa_band": [
+      0.03,
+      0.07
+    ],
+    "assumptions": {
+      "spring_N": 30,
+      "mu": 0.1,
+      "seal_mass_g": 5.3,
+      "Fc_N_at_6k": 18.9
+    },
+    "conclusion_zh": "潤濕無卡滯下冷拖摩擦 ~0.01–0.07 MPa 階，遠低於 0.25 MPa；該門檻偏『異常偵測』而非正常摩擦預測。"
+  },
+  "performance_book": {
+    "BSFC_band_g_per_kWh": {
+      "optimistic": 280,
+      "likely": 350,
+      "poor": 420
+    },
+    "fuel_g_per_h_at_350_x_25kW": 8750,
+    "definitions_vs_pending": "P/BMEP/T defined; BSFC band literature-order; leak/FMEP/oil await M2"
+  },
+  "open_gaps_priority": [
+    "seal_seating_spring_heff",
+    "cold_drag_friction_breakdown_experiment",
+    "thermal_field_Th_Tr",
+    "side_port_edge_corner_bridge",
+    "rotor_parallel_offset_a",
+    "combustion_emissions_M3"
+  ],
+  "next_theory_options_max3": [
+    "seal_spring_heff_parametric_leak_band",
+    "steady_thermal_resistance_network_g_hot_sensitivity",
+    "side_seal_port_edge_contact_stress_order"
+  ],
+  "sources": [
+    "spec_v01",
+    "power_check",
+    "m1_kinematics_seal",
+    "riemann_seal_geometry",
+    "sfc_emissions_model",
+    "cad_m1_seal_bodies",
+    "cad_m1_cold_rig_shaft",
+    "m2_cold_drag_test_plan",
+    "m2_prototype_machining_tol"
+  ],
+  "explicitly_not_done_note_zh": "本文件撰寫時範圍；其後 2026-12-08 19:13–19:14 HKT 已按 apex 冷態 0.22＋corner 意圖 v2 重匯殼／轉子／密封 STEP。"
+}

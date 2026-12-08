@@ -1,0 +1,96 @@
+{
+  "metadata": {
+    "title": "Honest L2 morphology scoring",
+    "generated": "2026-12-08",
+    "scale": "1=poor … 5=strong; FTO_risk_inverted 5=freest",
+    "max_total": 35
+  },
+  "dimensions": [
+    "seal_path",
+    "thermal_mgmt",
+    "manufacturability",
+    "TRL",
+    "power_density_credibility",
+    "differentiation",
+    "FTO_risk_inverted"
+  ],
+  "rows": [
+    {
+      "name": "LiquidPiston_X",
+      "scores": {
+        "seal_path": 5,
+        "thermal_mgmt": 4,
+        "manufacturability": 3,
+        "TRL": 4,
+        "power_density_credibility": 4,
+        "differentiation": 4,
+        "FTO_risk_inverted": 1
+      },
+      "total": 25,
+      "notes": "Best physics story on seals+cycle. FTO blocks copying; licence or design-around only."
+    },
+    {
+      "name": "SPARCS_Wankel_AIE_class",
+      "scores": {
+        "seal_path": 3,
+        "thermal_mgmt": 5,
+        "manufacturability": 4,
+        "TRL": 5,
+        "power_density_credibility": 4,
+        "differentiation": 2,
+        "FTO_risk_inverted": 2
+      },
+      "total": 25,
+      "notes": "Fastest hardware path if licencing SPARCS or waiting expiry / using oil-cool design-around."
+    },
+    {
+      "name": "Spherical_precession_Okabe_class",
+      "scores": {
+        "seal_path": 2,
+        "thermal_mgmt": 2,
+        "manufacturability": 1,
+        "TRL": 1,
+        "power_density_credibility": 2,
+        "differentiation": 5,
+        "FTO_risk_inverted": 4
+      },
+      "total": 17,
+      "notes": "High novelty, lowest TRL/makeability. Differentiation alone does not win L2."
+    },
+    {
+      "name": "Nutating_disk",
+      "scores": {
+        "seal_path": 2,
+        "thermal_mgmt": 2,
+        "manufacturability": 2,
+        "TRL": 2,
+        "power_density_credibility": 2,
+        "differentiation": 3,
+        "FTO_risk_inverted": 3
+      },
+      "total": 16,
+      "notes": "Literature/NASA lineage; sealing historically hard. Sparse public power data."
+    },
+    {
+      "name": "Quasiturbine",
+      "scores": {
+        "seal_path": 2,
+        "thermal_mgmt": 2,
+        "manufacturability": 2,
+        "TRL": 2,
+        "power_density_credibility": 2,
+        "differentiation": 3,
+        "FTO_risk_inverted": 3
+      },
+      "total": 16,
+      "notes": "Hinged four-side rotor; independent ICE validation limited."
+    }
+  ],
+  "winner": "LiquidPiston_X",
+  "honest_recommendation": {
+    "primary_path": "SPARCS_Wankel_AIE_class OR licensed/design-around LiquidPiston_X principles — NOT pure Okabe spherical as lead hardware",
+    "spherical_role": "Research / differentiation track only until seal+thermal+PTO demos; do not stake first article on sphere",
+    "first_article": "15–40 kW on highest-TRL rotatable architecture with *novel* seal or cooling that clears FTO",
+    "why_spherical_loses_L2": "TRL 1 + manufacturability 1 + unproven seals dominate differentiation 5"
+  }
+}

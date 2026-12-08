@@ -1,0 +1,216 @@
+{
+  "metadata": {
+    "generated": "2026-12-08",
+    "concept_status": "conceptual_estimation",
+    "formulas": {
+      "general": "P = BMEP * Vd * N / nc",
+      "nc2": "4-stroke piston; rotary using equivalent displacement (2 chambers/rotor): P[kW] = BMEP[MPa]*Vd[L]*rpm/120",
+      "nc1": "rotary using geometric displacement (1 chamber/rotor): P[kW] = BMEP[MPa]*Vd[L]*rpm/60"
+    }
+  },
+  "geometry_check": {
+    "sphere_volume_r120_L": 7.238,
+    "working_volume_L": [
+      4.343,
+      4.705
+    ],
+    "Vs_single_rotor_from_ratios_L": [
+      0.869,
+      1.223
+    ],
+    "stated_single_rotor_Vs_L": [
+      0.86,
+      0.9
+    ],
+    "dual_total_from_stated_single_L": [
+      1.72,
+      1.8
+    ],
+    "stated_total_displacement_L": [
+      1.7,
+      1.8
+    ],
+    "ref_13B_single_chamber_Vk_cm3_calc": 654.7,
+    "ref_13B_stated_cm3": 654,
+    "note": "Stated single-rotor Vs (0.86-0.90 L) matches low end of ratio range (0.20 x 0.60); total 1.7-1.8 L = 2 x single rotor, i.e. one chamber volume per rotor = Wankel 'geometric' convention (Mazda 654cc x 2)."
+  },
+  "concept_formula_power": {
+    "low": {
+      "inputs": {
+        "BMEP_MPa": 1.15,
+        "Vd_total_L": 1.7,
+        "rpm": 10000
+      },
+      "P_nc2_4stroke_or_equivalent_kW": 162.9,
+      "P_nc1_geometric_rotary_kW": 325.8
+    },
+    "high": {
+      "inputs": {
+        "BMEP_MPa": 1.2,
+        "Vd_total_L": 1.8,
+        "rpm": 10500
+      },
+      "P_nc2_4stroke_or_equivalent_kW": 189.0,
+      "P_nc1_geometric_rotary_kW": 378.0
+    }
+  },
+  "consistency": {
+    "claimed_power_kW": [
+      360,
+      420
+    ],
+    "formula_power_if_Vd_is_4stroke_or_equivalent_nc2_kW": [
+      162.9,
+      189.0
+    ],
+    "formula_power_if_Vd_is_geometric_rotary_nc1_kW": [
+      325.8,
+      378.0
+    ],
+    "claimed_over_formula_nc2": [
+      2.21,
+      2.22
+    ],
+    "claimed_over_formula_nc1": [
+      1.1,
+      1.11
+    ],
+    "implied_BMEP_if_nc2_MPa": [
+      2.54,
+      2.67
+    ],
+    "implied_BMEP_if_nc1_MPa": [
+      1.27,
+      1.33
+    ],
+    "stated_BMEP_MPa": [
+      1.15,
+      1.2
+    ],
+    "claimed_power_density_kW_per_L": [
+      210,
+      260
+    ],
+    "kW_per_L_from_claimed_power_over_Vd": [
+      200.0,
+      247.1
+    ],
+    "kW_per_L_geometric_from_formula_nc1": [
+      181.0,
+      222.4
+    ],
+    "kW_per_L_equivalent_basis_from_formula_nc1": [
+      90.5,
+      111.2
+    ],
+    "claimed_power_density_kW_per_kg": [
+      7,
+      9
+    ],
+    "kW_per_kg_from_claimed_power": [
+      6.55,
+      9.33
+    ],
+    "kW_per_kg_from_formula_nc1": [
+      5.92,
+      8.4
+    ],
+    "kW_per_kg_from_formula_nc2": [
+      2.96,
+      4.2
+    ]
+  },
+  "benchmarks": [
+    {
+      "name": "Mazda RX-8 RENESIS 13B-MSP (high power)",
+      "category": "轉子 (2D Wankel)",
+      "label": "量產標稱",
+      "disp_L_geometric": 1.308,
+      "disp_L_equivalent": 2.616,
+      "power_kW": 184,
+      "power_rpm": 8500,
+      "redline_rpm": 9000,
+      "kW_per_L_geometric": 140.7,
+      "kW_per_L_equivalent": 70.3,
+      "BMEP_MPa": 0.99,
+      "mass_kg": 112,
+      "kW_per_kg": 1.64,
+      "mass_note": "二次來源：約 112 kg，含標準附件、不含液體"
+    },
+    {
+      "name": "Czinger 21C 2.88 V8 twin-turbo",
+      "category": "高性能（超跑）",
+      "label": "出廠標稱 (ICE only)",
+      "disp_L": 2.88,
+      "disp_basis": "piston swept volume",
+      "power_kW": 708.4,
+      "power_rpm": null,
+      "redline_rpm": 11000,
+      "kW_per_L": 246.0
+    },
+    {
+      "name": "Mercedes-AMG ONE 1.6 V6 turbo",
+      "category": "高性能（F1 衍生）",
+      "label": "出廠標稱 (ICE only)",
+      "disp_L": 1.599,
+      "disp_basis": "piston swept volume",
+      "power_kW": 422,
+      "power_rpm": 9000,
+      "redline_rpm": 11000,
+      "kW_per_L": 263.9,
+      "BMEP_MPa_4stroke": 3.52
+    },
+    {
+      "name": "BMW M3 Competition S58 3.0 I6 twin-turbo",
+      "category": "高性能",
+      "label": "出廠標稱",
+      "disp_L": 2.993,
+      "disp_basis": "piston swept volume",
+      "power_kW": 375,
+      "power_rpm": 6250,
+      "redline_rpm": 7200,
+      "kW_per_L": 125.3,
+      "BMEP_MPa_4stroke": 2.41
+    },
+    {
+      "name": "VW Golf GTI EA888 evo4 2.0 TSI",
+      "category": "主流 2 L 渦輪",
+      "label": "出廠標稱",
+      "disp_L": 1.984,
+      "disp_basis": "piston swept volume",
+      "power_kW": 180,
+      "power_rpm": "5000-6500",
+      "redline_rpm": null,
+      "kW_per_L": 90.7,
+      "BMEP_MPa_4stroke_at_5000_6500": [
+        1.67,
+        2.18
+      ]
+    },
+    {
+      "name": "LiquidPiston XTS-210 (2-stroke supercharged rotary)",
+      "category": "航空/UAV 轉子（開發中）",
+      "label": "廠方 alpha 規格",
+      "disp_L": 0.21,
+      "power_kW": 19.3,
+      "power_rpm": 6500,
+      "kW_per_L": 91.9,
+      "mass_kg": 21.2,
+      "kW_per_kg": 0.91
+    }
+  ],
+  "sources": {
+    "Mazda RENESIS 184 kW/8500 rpm, 654cc x2": "https://newsroom.mazda.com/en/publicity/release/2003/200311/1119e.html",
+    "Mazda RENESIS rev limit 9000 (tech review)": "https://www.mazda.com/content/dam/mazda/corporate/mazda-com/en/pdf/innovation/monozukuri/technology/tech-review/2003/2003_no007.pdf",
+    "RENESIS ~112 kg (secondary)": "https://www.motorreviewer.com/engine.php?engine_id=102",
+    "Wankel displacement conventions (geometric/equivalent/thermodynamic), P = pme*Vh*N/nc": "https://en.wikipedia.org/wiki/Wankel_engine",
+    "SAE J1220 three definitions (Ludvigsen)": "https://www.hemmings.com/stories/how-big-are-wankel-engines/",
+    "Czinger 21C 2.88 L, 950 hp ICE": "https://www.czinger.com/news/5",
+    "Czinger specs 245 kW/l": "https://www.czinger.com/specs",
+    "AMG ONE 422 kW (574 PS) @9000, 1.6 L, 11000 redline": "https://media.mercedes-benz.com/en/article/f2612158-3abe-409c-8b75-6581489ee0f2",
+    "BMW M3 Competition 375 kW, 125.3 kW/l": "https://newsroom.bmwgroup.com/emea/the-new-bmw-m3-competition-saloon-and-bmw-m4-competition-coupe",
+    "VW Golf GTI 180 kW (245 PS), 1984 cc": "https://www.volkswagen-newsroom.com/en/the-new-golf-gti-international-media-drive-6282/engine-of-the-new-golf-gti-6285",
+    "LiquidPiston XTS-210 brochure 19.3 kW @6500, 210 cc, 21.2 kg": "https://uploads-ssl.webflow.com/5f6086e9bbbabd41a20f2984/642709b419bb7aa6e960c736_LPI%20%20Brocher%2020230303.pdf",
+    "Prior art spherical mechanism US4877379A": "https://patents.google.com/patent/US4877379"
+  }
+}

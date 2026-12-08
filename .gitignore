@@ -1,0 +1,16 @@
+# CAD 虛擬環境（唔入 repo）
+.venv/
+**/.venv/
+__pycache__/
+**/__pycache__/
+*.pyc
+
+# 大體積 CAD 產物（本機用腳本重匯；唔入首推）
+*.step
+*.STEP
+*.stl
+*.STL
+
+# 視覺化暫存
+cad_m1/_viz_*.stl
+cad_m1/_viz_*.step
